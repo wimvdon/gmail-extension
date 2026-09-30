@@ -31,7 +31,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
-  if (info.menuItemId !== 'gmail-copy-permalink') return;
+  if (info.menuItemId !== 'gmail-copy-permalink' || !tab?.id) return;
 
   let data;
   try {
@@ -43,7 +43,12 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (!data?.token) return;
 
   const url = buildPermalink(data.email, data.token);
-  await chrome.tabs.sendMessage(tab.id, { type: 'COPY_TO_CLIPBOARD', url });
+  try {
+    await chrome.tabs.sendMessage(tab.id, { type: 'COPY_TO_CLIPBOARD', url });
+  } catch {
+    // The tab can navigate or close between collecting the message data and
+    // sending the copy request. There is nothing useful to retry in that case.
+  }
 });
 
 function buildPermalink(email, token) {
