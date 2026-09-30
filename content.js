@@ -27,7 +27,43 @@ function getTokenFromUrl() {
 }
 
 function findMessageElement(target) {
-  return target.closest('[data-legacy-message-id], [data-message-id]');
+  return target instanceof Element
+    ? target.closest('[data-legacy-message-id], [data-message-id]')
+    : null;
+}
+
+function copyToClipboard(text) {
+  if (typeof text !== 'string' || !text) {
+    return Promise.reject(new Error('Nothing to copy'));
+  }
+
+  // clipboardWrite normally makes the modern API reliable for the extension.
+  // Keep a fallback for Gmail/browser combinations where it is unavailable.
+  if (navigator.clipboard?.writeText) {
+    return Promise.resolve()
+      .then(() => navigator.clipboard.writeText(text))
+      .catch(() => legacyCopy(text));
+  }
+  return legacyCopy(text);
+}
+
+function legacyCopy(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    if (!document.execCommand('copy')) throw new Error('Copy command failed');
+    return Promise.resolve();
+  } catch (error) {
+    return Promise.reject(error);
+  } finally {
+    textarea.remove();
+  }
 }
 
 document.addEventListener('contextmenu', (event) => {
@@ -46,7 +82,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return;
   }
   if (message.type === 'COPY_TO_CLIPBOARD') {
-    navigator.clipboard.writeText(message.url)
+    copyToClipboard(message.url)
       .then(() => sendResponse({ ok: true }))
       .catch((err) => sendResponse({ ok: false, error: err.message }));
     return true;

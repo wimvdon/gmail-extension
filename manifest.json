@@ -4,7 +4,7 @@
   "version": "1.1",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
-  "permissions": ["contextMenus", "activeTab", "storage"],
+  "permissions": ["contextMenus", "activeTab", "clipboardWrite", "storage"],
   "host_permissions": ["https://mail.google.com/*"],
   "background": {
     "service_worker": "background.js"

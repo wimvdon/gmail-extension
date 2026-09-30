@@ -49,6 +49,13 @@
     document.querySelectorAll(`.${LABEL_CLASS}`).forEach((el) => el.remove());
   }
 
+  function setObserverEnabled(shouldObserve) {
+    observer.disconnect();
+    if (shouldObserve) {
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   function loadSettings(afterLoad) {
     chrome.storage.sync.get(
       {
@@ -63,6 +70,7 @@
           stored[GX_STORAGE_KEYS.custom]
         );
         enabled = stored[GX_STORAGE_KEYS.enableSenderLabel];
+        setObserverEnabled(enabled);
         if (afterLoad) afterLoad();
       }
     );
@@ -245,8 +253,20 @@
     };
   }
 
-  const observer = new MutationObserver(debounce(injectDomainLabels, DEBOUNCE_MS));
-  observer.observe(document.body, { childList: true, subtree: true });
+  const scheduleInjection = debounce(injectDomainLabels, DEBOUNCE_MS);
+  const observer = new MutationObserver((mutations) => {
+    // Adding/removing our own chip causes DOM mutations too. Ignore batches that
+    // only contain those changes, preventing a redundant full Gmail DOM scan.
+    const hasExternalMutation = mutations.some((mutation) => {
+      const changedNodes = [...mutation.addedNodes, ...mutation.removedNodes];
+      return changedNodes.some(
+        (node) =>
+          !(node instanceof Element) ||
+          (!node.classList.contains(LABEL_CLASS) && !node.closest(`.${LABEL_CLASS}`))
+      );
+    });
+    if (hasExternalMutation) scheduleInjection();
+  });
 
   loadSettings(injectDomainLabels);
 })();
