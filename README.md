@@ -2,6 +2,27 @@
 
 This guide shows you how to add Gmail Extension to Google Chrome on a Windows computer, so you can copy lasting links to your emails and see at a glance which company an email comes from.
 
+---
+
+## Contents
+
+1. [What the extension does](#1-what-the-extension-does)
+2. [What you need](#2-what-you-need)
+3. [Install the extension](#3-install-the-extension)
+4. [Copy a permalink](#4-copy-a-permalink)
+5. [See who an email comes from](#5-see-who-an-email-comes-from)
+6. [Change the settings](#6-change-the-settings)
+7. [Install a new version](#7-install-a-new-version)
+8. [Remove the extension](#8-remove-the-extension)
+9. [Solve problems](#9-solve-problems)
+10. [Privacy](#10-privacy)
+11. [Help improve the extension](#11-help-improve-the-extension)
+12. [Sources](#12-sources)
+
+---
+
+## 1. What the extension does
+
 The extension adds two features to Gmail:
 
 - **Copy permalink:** copy a link to an email that keeps working, even after the email is archived or moved to another label. A *permalink* ("permanent link") is a web address that always leads to the same email.
@@ -9,38 +30,22 @@ The extension adds two features to Gmail:
 
 The extension follows the language of Chrome: **English** or **Dutch**.
 
-> **Android:** Chrome on Android phones and tablets does not support extensions, so this extension only works on a computer.
-
 ---
 
-## Contents
-
-1. [What you need](#1-what-you-need)
-2. [Install the extension](#2-install-the-extension)
-3. [Copy a permalink](#3-copy-a-permalink)
-4. [See who an email comes from](#4-see-who-an-email-comes-from)
-5. [Change the settings](#5-change-the-settings)
-6. [Install a new version](#6-install-a-new-version)
-7. [Remove the extension](#7-remove-the-extension)
-8. [Solve problems](#8-solve-problems)
-9. [Privacy](#9-privacy)
-10. [Help improve the extension](#10-help-improve-the-extension)
-11. [Sources](#11-sources)
-
----
-
-## 1. What you need
+## 2. What you need
 
 - A computer with **Windows 10** or **Windows 11**.
 - **Google Chrome**. Other browsers built on Chrome's technology, such as Microsoft Edge and Brave, also work, but this guide describes Chrome.
 - A **Gmail** account, either a personal address or a work account.
 - About **10 minutes**.
 
+> **Android:** Chrome on Android phones and tablets does not support extensions, so this extension only works on a computer.
+
 You don't need any technical knowledge.
 
 ---
 
-## 2. Install the extension
+## 3. Install the extension
 
 An *extension* is a small add-on that gives Chrome extra features. Most extensions come from the Chrome Web Store. This one doesn't: you download it as a folder and point Chrome to that folder.
 
@@ -58,8 +63,8 @@ An *extension* is a small add-on that gives Chrome extra features. Most extensio
 
 ### Turn on Developer mode
 
-1. In Chrome, click the address bar at the top, where you normally type a website address.
-2. Type `chrome://extensions` and press **Enter**. The **Extensions** page opens with a list of your extensions.
+1. In Chrome, click the **Extensions** button (the puzzle piece) to the right of the address bar. A list of your extensions opens.
+2. Click **Manage Extensions** at the bottom of the list. The **Extensions** page opens.
 3. In the top-right corner of the page, click the switch next to **Developer mode**. The switch turns blue, and a row of buttons appears at the top-left, starting with **Load unpacked**.
 
 *Developer mode* sounds technical, but it only allows Chrome to install an extension from a folder on your computer. It changes nothing else.
@@ -83,7 +88,7 @@ If Gmail was already open, click in the Gmail tab and press **F5**. The page rel
 
 ---
 
-## 3. Copy a permalink
+## 4. Copy a permalink
 
 The address of an email in Chrome's address bar contains the label you opened it from, such as *Inbox*. When the email is archived later, that address no longer leads to it. A permalink always does.
 
@@ -100,7 +105,7 @@ The address of an email in Chrome's address bar contains the label you opened it
 
 ---
 
-## 4. See who an email comes from
+## 5. See who an email comes from
 
 This feature works by itself after installation.
 
@@ -115,7 +120,7 @@ This feature works by itself after installation.
 
 ---
 
-## 5. Change the settings
+## 6. Change the settings
 
 Your settings are saved in your Google account in Chrome, so they also apply on other computers where you're signed in to Chrome with the same account.
 
@@ -152,11 +157,11 @@ To bring back the original list, click **Reset to defaults** and then **Save**.
 
 ---
 
-## 6. Install a new version
+## 7. Install a new version
 
 1. Download the files as described in [Download the files](#download-the-files). In step 6, choose **Documents** again.
 2. When Windows asks whether to replace the files, click **Replace the files in the destination**.
-3. In Chrome, type `chrome://extensions` in the address bar and press **Enter**.
+3. In Chrome, click the **Extensions** button (the puzzle piece) to the right of the address bar, then click **Manage Extensions**. The **Extensions** page opens.
 4. On the **Gmail Extension** card, click the round arrow (reload). The card briefly flickers.
 5. Click in your Gmail tab and press **F5**.
 
@@ -164,16 +169,16 @@ Your settings stay as they were.
 
 ---
 
-## 7. Remove the extension
+## 8. Remove the extension
 
-1. In Chrome, type `chrome://extensions` in the address bar and press **Enter**.
+1. In Chrome, click the **Extensions** button (the puzzle piece) to the right of the address bar, then click **Manage Extensions**. The **Extensions** page opens.
 2. On the **Gmail Extension** card, click **Remove**. A window asks for confirmation.
 3. Click **Remove**. The card disappears.
 4. Open File Explorer, go to **Documents**, right-click the `gmail-extension-main` folder and click the bin icon (**Delete**).
 
 ---
 
-## 8. Solve problems
+## 9. Solve problems
 
 ### "Copy permalink" is missing from the right-click menu
 
@@ -193,11 +198,11 @@ The Gmail tab was open before you installed or updated the extension. Click in t
 
 ### It stopped working after Gmail changed
 
-The extension reads how the Gmail page is built. When Google redesigns Gmail, a feature can stop working until the extension is updated. Check the [list of known problems](https://github.com/impca201/gmail-extension/issues) for news, then install the newest version as described in [Install a new version](#6-install-a-new-version).
+The extension reads how the Gmail page is built. When Google redesigns Gmail, a feature can stop working until the extension is updated. Check the [list of known problems](https://github.com/impca201/gmail-extension/issues) for news, then install the newest version as described in [Install a new version](#7-install-a-new-version).
 
 ---
 
-## 9. Privacy
+## 10. Privacy
 
 The extension works entirely inside Chrome on your computer. It has no server of its own and collects nothing.
 
@@ -207,7 +212,7 @@ The extension works entirely inside Chrome on your computer. It has no server of
 
 ---
 
-## 10. Help improve the extension
+## 11. Help improve the extension
 
 Found a problem, or have an idea? Report it on the [project page](https://github.com/impca201/gmail-extension/issues). Developers can also suggest changes through a pull request at [github.com/impca201/gmail-extension](https://github.com/impca201/gmail-extension).
 
@@ -217,7 +222,7 @@ Do you find the extension useful and want to say thanks?
 
 ---
 
-## 11. Sources
+## 12. Sources
 
 - Chrome for Developers, *Hello World extension: load an unpacked extension*: <https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked>
 - Chrome Web Store Help, *Install and manage extensions*: <https://support.google.com/chrome_webstore/answer/2664769>
