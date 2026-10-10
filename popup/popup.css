@@ -269,7 +269,13 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
+.field-head label {
+  min-width: 0;
+}
+
 .text-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
   margin-right: -12px;
   padding: 0 12px;
   background: none;

@@ -133,11 +133,12 @@ function load() {
   );
 }
 
-function persist(values, onSuccess) {
+function persist(values, onSuccess, onError) {
   chrome.storage.sync.set(values, () => {
     const error = chrome.runtime.lastError;
     if (error) {
       setStatus(t('saveFailed', [error.message]), { isError: true, sticky: true });
+      if (onError) onError();
       return;
     }
     if (onSuccess) onSuccess();
@@ -145,9 +146,13 @@ function persist(values, onSuccess) {
 }
 
 // Toggles persist immediately so the feature reacts without needing Save.
+// On failure the switch flips back so it never shows a state that isn't stored.
 function bindToggle(toggle, key) {
   toggle.addEventListener('change', () => {
-    persist({ [key]: toggle.checked }, null);
+    const checked = toggle.checked;
+    persist({ [key]: checked }, null, () => {
+      toggle.checked = !checked;
+    });
   });
 }
 bindToggle(permalinkToggle, GX_STORAGE_KEYS.enablePermalink);
