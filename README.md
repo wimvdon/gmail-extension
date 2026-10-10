@@ -40,11 +40,15 @@ Free/shared email providers (gmail.com, outlook.com, …) are excluded by defaul
 3. Select **Copy permalink** from the context menu.
 4. The link is in your clipboard. Paste it wherever you need it.
 
-### Favicon settings
+A short confirmation appears in the bottom-left corner of Gmail once the link is copied.
 
-1. Click the extension's toolbar icon to open the popup.
-2. Switch to the **Favicons** tab.
-3. Edit the excluded email services or add your own custom domains (one per line), then click **Save**. Use **Reset to defaults** to restore the built-in service list.
+### Settings
+
+1. Click the extension's toolbar icon to open the popup (the same settings are also available under the extension's **Options**).
+2. Use the switches to turn **Copy permalink** or **Sender domain labels** on or off. Changes apply immediately.
+3. On the **Sender labels** tab, edit the excluded email services or add your own custom domains (one per line), then click **Save** (or press Ctrl/Cmd+S). Pasted addresses or URLs are reduced to their domain. Use **Reset to defaults** to restore the built-in service list.
+
+The popup follows your browser's light or dark theme.
 
 ---
 

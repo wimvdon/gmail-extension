@@ -3,69 +3,89 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="stylesheet" href="popup.css" />
-    <title>Gmail Extension</title>
+    <title data-i18n="extensionName">Gmail Extension</title>
   </head>
   <body>
     <header class="header">
-      <h1 class="title">Gmail Extension</h1>
+      <img class="header-icon" src="../icons/icon48.png" alt="" width="24" height="24" />
+      <h1 class="title" data-i18n="extensionName">Gmail Extension</h1>
     </header>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab is-active" data-tab="permalink" role="tab">Permalink</button>
-      <button class="tab" data-tab="favicon" role="tab">Favicons</button>
-    </nav>
+    <div class="tabs" role="tablist" data-i18n-aria-label="settingsAria">
+      <button
+        id="tab-permalink"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-permalink"
+        data-i18n="tabPermalink"
+      >Permalink</button>
+      <button
+        id="tab-labels"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-labels"
+        tabindex="-1"
+        data-i18n="tabLabels"
+      >Sender labels</button>
+    </div>
 
-    <section class="panel is-active" data-panel="permalink">
-      <label class="toggle">
-        <input id="enable-permalink" type="checkbox" />
-        <span>Enable Copy permalink</span>
+    <section id="panel-permalink" class="panel" role="tabpanel" aria-labelledby="tab-permalink">
+      <label class="row">
+        <span class="row-text">
+          <span class="row-label" data-i18n="enablePermalink">Copy permalink</span>
+          <span class="row-sub" data-i18n="enablePermalinkHint"></span>
+        </span>
+        <input id="enable-permalink" class="switch" type="checkbox" role="switch" />
       </label>
-      <p class="hint">
-        Right-click any Gmail message and choose <strong>Copy permalink</strong>
-        to copy a stable link to that thread.
-      </p>
+      <p id="permalink-help" class="help"></p>
     </section>
 
-    <section class="panel" data-panel="favicon">
-      <label class="toggle">
-        <input id="enable-sender-label" type="checkbox" />
-        <span>Enable sender labels</span>
+    <section id="panel-labels" class="panel" role="tabpanel" aria-labelledby="tab-labels" hidden>
+      <label class="row">
+        <span class="row-text">
+          <span class="row-label" data-i18n="enableSenderLabel">Sender domain labels</span>
+          <span class="row-sub" data-i18n="enableSenderLabelHint"></span>
+        </span>
+        <input id="enable-sender-label" class="switch" type="checkbox" role="switch" />
       </label>
-      <p class="hint">
-        A label chip (favicon + domain) is shown as the first label on each
-        conversation, based on the sender's email domain. Domains listed below
-        are skipped.
-      </p>
+      <p class="help" data-i18n="senderLabelHelp"></p>
 
       <div class="field">
         <div class="field-head">
-          <label for="services">Excluded email services</label>
-          <button id="reset-services" class="link-btn" type="button">
+          <label for="services" data-i18n="excludedServices">Excluded email services</label>
+          <button id="reset-services" class="text-btn" type="button" data-i18n="resetDefaults">
             Reset to defaults
           </button>
         </div>
         <textarea
           id="services"
-          rows="8"
+          rows="7"
           spellcheck="false"
-          placeholder="one domain per line"
+          autocapitalize="off"
+          data-i18n-placeholder="servicesPlaceholder"
         ></textarea>
       </div>
 
       <div class="field">
-        <label for="custom">Excluded custom domains</label>
+        <label for="custom" data-i18n="excludedCustom">Excluded custom domains</label>
         <textarea
           id="custom"
-          rows="4"
+          rows="3"
           spellcheck="false"
-          placeholder="e.g. example.com"
+          autocapitalize="off"
+          data-i18n-placeholder="customPlaceholder"
         ></textarea>
       </div>
 
       <div class="actions">
-        <span id="status" class="status" aria-live="polite"></span>
-        <button id="save" class="primary-btn" type="button">Save</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+        <button id="save" class="filled-btn" type="button" data-i18n="save" disabled>Save</button>
       </div>
     </section>
 

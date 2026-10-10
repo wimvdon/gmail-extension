@@ -3,9 +3,85 @@
     "message": "Gmail Extension"
   },
   "extensionDescription": {
-    "message": "Kopieer permalinks naar Gmail-berichten en toon favicons van afzenders naast e-mailadressen."
+    "message": "Kopieer permalinks naar Gmail-threads en label gesprekken met het domein van de afzender."
   },
   "contextMenuTitle": {
     "message": "Permalink kopiëren"
+  },
+  "toastCopied": {
+    "message": "Permalink gekopieerd"
+  },
+  "toastCopyFailed": {
+    "message": "Kon de permalink niet kopiëren"
+  },
+  "toastNoMessage": {
+    "message": "Klik met de rechtermuisknop in een geopende e-mail om de permalink te kopiëren"
+  },
+  "tabPermalink": {
+    "message": "Permalink"
+  },
+  "tabLabels": {
+    "message": "Afzenderlabels"
+  },
+  "settingsAria": {
+    "message": "Instellingen"
+  },
+  "enablePermalink": {
+    "message": "Permalink kopiëren"
+  },
+  "enablePermalinkHint": {
+    "message": "Voegt Permalink kopiëren toe aan het rechtermuisknopmenu in Gmail"
+  },
+  "permalinkHelp": {
+    "message": "Klik met de rechtermuisknop op een geopende e-mail en kies $STRONG_OPEN$Permalink kopiëren$STRONG_CLOSE$ om een vaste link naar die thread te kopiëren. De link werkt vanuit elke map of elk label en opent in het juiste account.",
+    "placeholders": {
+      "strong_open": {
+        "content": "$1"
+      },
+      "strong_close": {
+        "content": "$2"
+      }
+    }
+  },
+  "enableSenderLabel": {
+    "message": "Domeinlabels van afzenders"
+  },
+  "enableSenderLabelHint": {
+    "message": "Toont de favicon en het domein van de afzender als eerste label"
+  },
+  "senderLabelHelp": {
+    "message": "Onderstaande domeinen worden overgeslagen. Eén domein per regel."
+  },
+  "excludedServices": {
+    "message": "Uitgesloten e-maildiensten"
+  },
+  "excludedCustom": {
+    "message": "Uitgesloten eigen domeinen"
+  },
+  "resetDefaults": {
+    "message": "Standaardwaarden herstellen"
+  },
+  "customPlaceholder": {
+    "message": "bv. voorbeeld.nl"
+  },
+  "servicesPlaceholder": {
+    "message": "één domein per regel"
+  },
+  "save": {
+    "message": "Opslaan"
+  },
+  "saved": {
+    "message": "Opgeslagen"
+  },
+  "unsavedChanges": {
+    "message": "Niet-opgeslagen wijzigingen"
+  },
+  "saveFailed": {
+    "message": "Opslaan mislukt: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
   }
 }

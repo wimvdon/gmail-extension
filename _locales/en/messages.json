@@ -3,9 +3,85 @@
     "message": "Gmail Extension"
   },
   "extensionDescription": {
-    "message": "Copy permalinks to Gmail messages and show sender favicons next to email addresses."
+    "message": "Copy permalinks to Gmail threads and label conversations with the sender's domain."
   },
   "contextMenuTitle": {
     "message": "Copy permalink"
+  },
+  "toastCopied": {
+    "message": "Permalink copied"
+  },
+  "toastCopyFailed": {
+    "message": "Could not copy the permalink"
+  },
+  "toastNoMessage": {
+    "message": "Right-click inside an open email to copy its permalink"
+  },
+  "tabPermalink": {
+    "message": "Permalink"
+  },
+  "tabLabels": {
+    "message": "Sender labels"
+  },
+  "settingsAria": {
+    "message": "Settings sections"
+  },
+  "enablePermalink": {
+    "message": "Copy permalink"
+  },
+  "enablePermalinkHint": {
+    "message": "Adds Copy permalink to the right-click menu in Gmail"
+  },
+  "permalinkHelp": {
+    "message": "Right-click an open email and choose $STRONG_OPEN$Copy permalink$STRONG_CLOSE$ to copy a stable link to that thread. The link works from any folder or label and opens in the right account.",
+    "placeholders": {
+      "strong_open": {
+        "content": "$1"
+      },
+      "strong_close": {
+        "content": "$2"
+      }
+    }
+  },
+  "enableSenderLabel": {
+    "message": "Sender domain labels"
+  },
+  "enableSenderLabelHint": {
+    "message": "Shows the sender's favicon and domain as the first label"
+  },
+  "senderLabelHelp": {
+    "message": "Domains listed below are skipped. Enter one domain per line."
+  },
+  "excludedServices": {
+    "message": "Excluded email services"
+  },
+  "excludedCustom": {
+    "message": "Excluded custom domains"
+  },
+  "resetDefaults": {
+    "message": "Reset to defaults"
+  },
+  "customPlaceholder": {
+    "message": "e.g. example.com"
+  },
+  "servicesPlaceholder": {
+    "message": "one domain per line"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "unsavedChanges": {
+    "message": "Unsaved changes"
+  },
+  "saveFailed": {
+    "message": "Could not save: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
   }
 }
