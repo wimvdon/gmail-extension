@@ -1,28 +1,78 @@
+/* Follows the Material look of Chrome's own settings pages (chrome://settings)
+   so the popup feels native in Chromium browsers, in both light and dark mode. */
+
 :root {
-  --bg: #ffffff;
-  --fg: #202124;
-  --muted: #5f6368;
-  --border: #dadce0;
-  --accent: #1a73e8;
-  --accent-hover: #1765cc;
+  color-scheme: light dark;
+  --surface: #ffffff;
+  --on-surface: #1f1f1f;
+  --on-surface-variant: #474747;
+  --outline: #c7c7c7;
+  --divider: #e3e3e3;
+  --primary: #0b57d0;
+  --on-primary: #ffffff;
+  --primary-container: #d3e3fd;
+  --hover: rgba(31, 31, 31, 0.08);
+  --error: #b3261e;
+  --switch-track-off: #e3e3e3;
+  --switch-thumb-off: #747775;
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1f1f1f;
+    --on-surface: #e3e3e3;
+    --on-surface-variant: #c4c7c5;
+    --outline: #5e5e5e;
+    --divider: #3c3c3c;
+    --primary: #a8c7fa;
+    --on-primary: #062e6f;
+    --primary-container: #0842a0;
+    --hover: rgba(227, 227, 227, 0.08);
+    --error: #f2b8b5;
+    --switch-track-off: #444746;
+    --switch-thumb-off: #8e918f;
+  }
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  width: 340px;
-  font-family: "Google Sans", Roboto, Arial, sans-serif;
-  font-size: 13px;
-  color: var(--fg);
-  background: var(--bg);
+  background: var(--surface);
 }
 
+body {
+  width: 360px;
+  font-family: system-ui, "Segoe UI", Roboto, "Google Sans", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--on-surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --- Header ------------------------------------------------------------ */
+
 .header {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px 10px;
+}
+
+.header-icon {
+  flex: 0 0 auto;
 }
 
 .title {
@@ -31,87 +81,166 @@ body {
   font-weight: 500;
 }
 
+/* --- Tabs -------------------------------------------------------------- */
+
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--border);
+  padding: 0 8px;
+  border-bottom: 1px solid var(--divider);
 }
 
 .tab {
+  position: relative;
   flex: 1;
-  padding: 10px 0;
+  padding: 12px 8px;
   background: none;
   border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--on-surface-variant);
   font: inherit;
-  cursor: pointer;
-}
-
-.tab.is-active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-.panel {
-  display: none;
-  padding: 14px 16px;
-}
-
-.panel.is-active {
-  display: block;
-}
-
-.hint {
-  margin: 0 0 14px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-.toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
   font-weight: 500;
   cursor: pointer;
 }
 
-.toggle input {
-  margin: 0;
+.tab:hover {
+  background: var(--hover);
 }
 
+.tab[aria-selected="true"] {
+  color: var(--primary);
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--primary);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+/* --- Panels ------------------------------------------------------------ */
+
+.panel {
+  padding: 8px 20px 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--divider);
+  cursor: pointer;
+}
+
+.row-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-label {
+  font-weight: 400;
+}
+
+.row-sub {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.help {
+  margin: 12px 0 16px;
+  color: var(--on-surface-variant);
+}
+
+/* --- Switch (Chrome cr-toggle style) ----------------------------------- */
+
+.switch {
+  appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--switch-track-off);
+  border: 2px solid var(--switch-thumb-off);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--switch-thumb-off);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.switch:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.switch:checked::before {
+  background: var(--on-primary);
+  transform: translateX(16px);
+}
+
+/* --- Fields ------------------------------------------------------------ */
+
 .field {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .field-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 8px;
 }
 
-label {
+.field label {
   display: block;
   margin-bottom: 6px;
   font-weight: 500;
 }
 
 textarea {
+  display: block;
   width: 100%;
   resize: vertical;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-family: "SF Mono", Menlo, Consolas, monospace;
+  padding: 8px 10px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--on-surface);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg);
+  line-height: 18px;
 }
 
-textarea:focus {
+textarea:focus,
+textarea:focus-visible {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
+
+/* --- Buttons ----------------------------------------------------------- */
 
 .actions {
   display: flex;
@@ -122,34 +251,54 @@ textarea:focus {
 
 .status {
   margin-right: auto;
-  color: var(--muted);
+  color: var(--on-surface-variant);
 }
 
-.link-btn {
-  background: none;
+.status.is-error {
+  color: var(--error);
+}
+
+.text-btn,
+.filled-btn {
+  height: 32px;
+  padding: 0 16px;
   border: none;
-  padding: 0;
-  color: var(--accent);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.link-btn:hover {
-  text-decoration: underline;
-}
-
-.primary-btn {
-  padding: 7px 16px;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
+  border-radius: 16px;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
 }
 
-.primary-btn:hover {
-  background: var(--accent-hover);
+.text-btn {
+  margin-right: -12px;
+  padding: 0 12px;
+  background: none;
+  color: var(--primary);
+  font-size: 12px;
+}
+
+.text-btn:hover {
+  background: var(--hover);
+}
+
+.filled-btn {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.filled-btn:hover:not(:disabled) {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+}
+
+.filled-btn:disabled {
+  background: var(--hover);
+  color: var(--on-surface-variant);
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::before {
+    transition: none;
+  }
 }

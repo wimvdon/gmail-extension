@@ -39,7 +39,11 @@
   let enabled = GX_DEFAULT_ENABLED[GX_STORAGE_KEYS.enableSenderLabel];
 
   function rebuildExclusions(services, custom) {
-    const merged = [...(services || []), ...(custom || [])]
+    // Synced storage can hold anything another install wrote; ignore entries
+    // that aren't strings instead of throwing and leaving the feature dead.
+    const asList = (value) => (Array.isArray(value) ? value : []);
+    const merged = [...asList(services), ...asList(custom)]
+      .filter((d) => typeof d === 'string')
       .map((d) => d.trim().toLowerCase())
       .filter(Boolean);
     excludedDomains = new Set(merged);

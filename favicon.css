@@ -1,3 +1,6 @@
+/* Styles injected into Gmail. Colours derive from the surrounding text colour
+   so the chip and toast stay legible on Gmail's light, dark and image themes. */
+
 .gx-domain-label {
   display: inline-flex;
   align-items: center;
@@ -7,8 +10,8 @@
   padding: 0 6px;
   margin-right: 4px;
   border-radius: 4px;
-  background-color: #e1e3e1;
-  color: #444746;
+  background-color: rgba(128, 128, 128, 0.18);
+  color: inherit;
   font-size: 11px;
   line-height: 16px;
   vertical-align: middle;
@@ -26,4 +29,38 @@
 .gx-domain-text {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+#gx-toast {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 2147483647;
+  max-width: 360px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: #313131;
+  color: #f2f2f2;
+  font: 14px/20px "Google Sans", Roboto, Arial, sans-serif;
+  box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2), 0 6px 10px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+#gx-toast.gx-toast-visible {
+  opacity: 1;
+  transform: none;
+}
+
+#gx-toast.gx-toast-error {
+  background: #b3261e;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gx-toast {
+    transition: none;
+  }
 }

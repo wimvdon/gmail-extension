@@ -1,19 +1,33 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.1",
+  "version": "1.2",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
-  "permissions": ["contextMenus", "activeTab", "clipboardWrite", "storage"],
-  "host_permissions": ["https://mail.google.com/*"],
+  "permissions": [
+    "contextMenus",
+    "clipboardWrite",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://mail.google.com/*"],
-      "js": ["content.js", "defaults.js", "favicon.js"],
-      "css": ["favicon.css"],
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "content.js",
+        "defaults.js",
+        "favicon.js"
+      ],
+      "css": [
+        "favicon.css"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -23,7 +37,12 @@
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
-    }
+    },
+    "default_title": "__MSG_extensionName__"
+  },
+  "options_ui": {
+    "page": "popup/popup.html",
+    "open_in_tab": false
   },
   "icons": {
     "16": "icons/icon16.png",
