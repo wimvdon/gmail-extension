@@ -1,0 +1,87 @@
+{
+  "extensionName": {
+    "message": "Gmail Extension"
+  },
+  "extensionDescription": {
+    "message": "Permalinks zu Gmail-Threads kopieren und Unterhaltungen mit der Domain des Absenders kennzeichnen."
+  },
+  "contextMenuTitle": {
+    "message": "Permalink kopieren"
+  },
+  "toastCopied": {
+    "message": "Permalink kopiert"
+  },
+  "toastCopyFailed": {
+    "message": "Permalink konnte nicht kopiert werden"
+  },
+  "toastNoMessage": {
+    "message": "Klicken Sie mit der rechten Maustaste in eine geöffnete E-Mail, um ihren Permalink zu kopieren"
+  },
+  "tabPermalink": {
+    "message": "Permalink"
+  },
+  "tabLabels": {
+    "message": "Absender-Labels"
+  },
+  "settingsAria": {
+    "message": "Einstellungsbereiche"
+  },
+  "enablePermalink": {
+    "message": "Permalink kopieren"
+  },
+  "enablePermalinkHint": {
+    "message": "Fügt „Permalink kopieren“ zum Kontextmenü in Gmail hinzu"
+  },
+  "permalinkHelp": {
+    "message": "Klicken Sie mit der rechten Maustaste auf eine geöffnete E-Mail und wählen Sie $STRONG_OPEN$Permalink kopieren$STRONG_CLOSE$, um einen dauerhaften Link zu diesem Thread zu kopieren. Der Link funktioniert aus jedem Ordner und Label und öffnet sich im richtigen Konto.",
+    "placeholders": {
+      "strong_open": {
+        "content": "$1"
+      },
+      "strong_close": {
+        "content": "$2"
+      }
+    }
+  },
+  "enableSenderLabel": {
+    "message": "Absender-Domain-Labels"
+  },
+  "enableSenderLabelHint": {
+    "message": "Zeigt Favicon und Domain des Absenders als erstes Label an"
+  },
+  "senderLabelHelp": {
+    "message": "Die unten aufgeführten Domains werden übersprungen. Eine Domain pro Zeile."
+  },
+  "excludedServices": {
+    "message": "Ausgeschlossene E-Mail-Dienste"
+  },
+  "excludedCustom": {
+    "message": "Eigene ausgeschlossene Domains"
+  },
+  "resetDefaults": {
+    "message": "Standard"
+  },
+  "customPlaceholder": {
+    "message": "z. B. beispiel.de"
+  },
+  "servicesPlaceholder": {
+    "message": "eine Domain pro Zeile"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "saved": {
+    "message": "Gespeichert"
+  },
+  "unsavedChanges": {
+    "message": "Nicht gespeicherte Änderungen"
+  },
+  "saveFailed": {
+    "message": "Speichern fehlgeschlagen: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

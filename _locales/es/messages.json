@@ -1,0 +1,87 @@
+{
+  "extensionName": {
+    "message": "Gmail Extension"
+  },
+  "extensionDescription": {
+    "message": "Copia enlaces permanentes a hilos de Gmail y etiqueta las conversaciones con el dominio del remitente."
+  },
+  "contextMenuTitle": {
+    "message": "Copiar enlace permanente"
+  },
+  "toastCopied": {
+    "message": "Enlace permanente copiado"
+  },
+  "toastCopyFailed": {
+    "message": "No se ha podido copiar el enlace permanente"
+  },
+  "toastNoMessage": {
+    "message": "Haz clic con el botón derecho dentro de un correo abierto para copiar su enlace permanente"
+  },
+  "tabPermalink": {
+    "message": "Enlace permanente"
+  },
+  "tabLabels": {
+    "message": "Etiquetas"
+  },
+  "settingsAria": {
+    "message": "Secciones de configuración"
+  },
+  "enablePermalink": {
+    "message": "Copiar enlace permanente"
+  },
+  "enablePermalinkHint": {
+    "message": "Añade Copiar enlace permanente al menú contextual de Gmail"
+  },
+  "permalinkHelp": {
+    "message": "Haz clic con el botón derecho en un correo abierto y elige $STRONG_OPEN$Copiar enlace permanente$STRONG_CLOSE$ para copiar un enlace estable a ese hilo. El enlace funciona desde cualquier carpeta o etiqueta y se abre en la cuenta correcta.",
+    "placeholders": {
+      "strong_open": {
+        "content": "$1"
+      },
+      "strong_close": {
+        "content": "$2"
+      }
+    }
+  },
+  "enableSenderLabel": {
+    "message": "Etiquetas de dominio"
+  },
+  "enableSenderLabelHint": {
+    "message": "Muestra el favicon y el dominio del remitente como primera etiqueta"
+  },
+  "senderLabelHelp": {
+    "message": "Los dominios de abajo se omiten. Escribe un dominio por línea."
+  },
+  "excludedServices": {
+    "message": "Servicios de correo excluidos"
+  },
+  "excludedCustom": {
+    "message": "Dominios propios excluidos"
+  },
+  "resetDefaults": {
+    "message": "Restablecer"
+  },
+  "customPlaceholder": {
+    "message": "p. ej. ejemplo.es"
+  },
+  "servicesPlaceholder": {
+    "message": "un dominio por línea"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "saved": {
+    "message": "Guardado"
+  },
+  "unsavedChanges": {
+    "message": "Cambios sin guardar"
+  },
+  "saveFailed": {
+    "message": "No se ha podido guardar: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

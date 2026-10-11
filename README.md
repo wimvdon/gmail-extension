@@ -28,7 +28,7 @@ The extension adds two features to Gmail:
 - **Copy permalink:** copy a link to an email that keeps working, even after the email is archived or moved to another label. A *permalink* ("permanent link") is a web address that always leads to the same email.
 - **Sender domain labels:** show a small grey label with the sender's company name before each subject, for example `acme.com`. This part of an email address, after the `@`, is called the *domain*.
 
-The extension follows the language of Chrome: **English** or **Dutch**.
+The extension follows the language of Chrome: **English**, **Dutch**, **French**, **German**, **Spanish** or **Italian**. In any other language it shows English.
 
 ---
 

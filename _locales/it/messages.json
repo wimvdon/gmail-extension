@@ -1,0 +1,87 @@
+{
+  "extensionName": {
+    "message": "Gmail Extension"
+  },
+  "extensionDescription": {
+    "message": "Copia i permalink ai thread di Gmail ed etichetta le conversazioni con il dominio del mittente."
+  },
+  "contextMenuTitle": {
+    "message": "Copia permalink"
+  },
+  "toastCopied": {
+    "message": "Permalink copiato"
+  },
+  "toastCopyFailed": {
+    "message": "Impossibile copiare il permalink"
+  },
+  "toastNoMessage": {
+    "message": "Fai clic con il tasto destro in un'email aperta per copiarne il permalink"
+  },
+  "tabPermalink": {
+    "message": "Permalink"
+  },
+  "tabLabels": {
+    "message": "Etichette"
+  },
+  "settingsAria": {
+    "message": "Sezioni delle impostazioni"
+  },
+  "enablePermalink": {
+    "message": "Copia permalink"
+  },
+  "enablePermalinkHint": {
+    "message": "Aggiunge Copia permalink al menu contestuale di Gmail"
+  },
+  "permalinkHelp": {
+    "message": "Fai clic con il tasto destro su un'email aperta e scegli $STRONG_OPEN$Copia permalink$STRONG_CLOSE$ per copiare un link stabile a quel thread. Il link funziona da qualsiasi cartella o etichetta e si apre nell'account giusto.",
+    "placeholders": {
+      "strong_open": {
+        "content": "$1"
+      },
+      "strong_close": {
+        "content": "$2"
+      }
+    }
+  },
+  "enableSenderLabel": {
+    "message": "Etichette del dominio"
+  },
+  "enableSenderLabelHint": {
+    "message": "Mostra la favicon e il dominio del mittente come prima etichetta"
+  },
+  "senderLabelHelp": {
+    "message": "I domini elencati qui sotto vengono ignorati. Inserisci un dominio per riga."
+  },
+  "excludedServices": {
+    "message": "Servizi email esclusi"
+  },
+  "excludedCustom": {
+    "message": "Domini personalizzati esclusi"
+  },
+  "resetDefaults": {
+    "message": "Ripristina"
+  },
+  "customPlaceholder": {
+    "message": "es. esempio.it"
+  },
+  "servicesPlaceholder": {
+    "message": "un dominio per riga"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "saved": {
+    "message": "Salvato"
+  },
+  "unsavedChanges": {
+    "message": "Modifiche non salvate"
+  },
+  "saveFailed": {
+    "message": "Impossibile salvare: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}
