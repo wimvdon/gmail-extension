@@ -6,7 +6,7 @@
   --surface: #ffffff;
   --on-surface: #1f1f1f;
   --on-surface-variant: #474747;
-  --outline: #c7c7c7;
+  --outline: #8f8f8f; /* field edges at 3:1 or more (WCAG 1.4.11); Chrome's #c7c7c7 is 1.7:1 */
   --divider: #e3e3e3;
   --primary: #0b57d0;
   --on-primary: #ffffff;
@@ -23,7 +23,7 @@
     --surface: #1f1f1f;
     --on-surface: #e3e3e3;
     --on-surface-variant: #c4c7c5;
-    --outline: #5e5e5e;
+    --outline: #7a7a7a;
     --divider: #3c3c3c;
     --primary: #a8c7fa;
     --on-primary: #062e6f;

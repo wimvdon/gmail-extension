@@ -62,3 +62,7 @@ Gmail has no API to switch its own theme, and clicking through Gmail's theme dia
 ## Dark Reader in the page's world, with one patch
 
 Loaded next to `content.js`, Dark Reader would wrap the extension's own `chrome.runtime` messaging. In the `MAIN` world it cannot reach those APIs; the setting crosses over as an attribute on `<html>`. Gmail's Trusted Types policy blocks Dark Reader's inline proxy `<script>`, so the vendored copy calls the proxy directly. The patch is applied by `tools/update_darkreader.py`, not by hand, so updates stay reproducible.
+
+## Darker field edges than Chrome's settings (2026-11-13)
+
+The popup copies Chrome's settings look, but Chrome's field outline (`#c7c7c7` light, `#5e5e5e` dark) is 1.7:1 and 2.5:1 against the popup, under WCAG's 3:1 for the edge of a text field. `--outline` is `#8f8f8f` (3.2:1) and `#7a7a7a` (3.8:1) instead; nothing else changed.
