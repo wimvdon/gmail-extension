@@ -83,5 +83,32 @@
         "content": "$1"
       }
     }
+  },
+  "tabAppearance": {
+    "message": "Mode sombre"
+  },
+  "darkModeLegend": {
+    "message": "Apparence de Gmail"
+  },
+  "darkModeSystem": {
+    "message": "Suivre le système"
+  },
+  "darkModeSystemHint": {
+    "message": "Sombre si votre appareil est en mode sombre, clair sinon"
+  },
+  "darkModeDark": {
+    "message": "Toujours sombre"
+  },
+  "darkModeDarkHint": {
+    "message": "Sombre quel que soit le réglage de l'appareil"
+  },
+  "darkModeOff": {
+    "message": "Désactivé"
+  },
+  "darkModeOffHint": {
+    "message": "Conserver le thème de Gmail tel quel"
+  },
+  "darkModeHelp": {
+    "message": "Le thème sombre intégré de Gmail offre le meilleur rendu. Choisissez dans Gmail, via l'icône en forme de roue dentée → Thème, celui que vous utilisez le plus souvent ; l'extension ne convertit la page que si ce thème ne correspond pas au mode ci-dessus."
   }
 }

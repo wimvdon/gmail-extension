@@ -83,5 +83,32 @@
         "content": "$1"
       }
     }
+  },
+  "tabAppearance": {
+    "message": "Dark mode"
+  },
+  "darkModeLegend": {
+    "message": "Gmail appearance"
+  },
+  "darkModeSystem": {
+    "message": "Follow system"
+  },
+  "darkModeSystemHint": {
+    "message": "Dark when your device uses dark mode, light otherwise"
+  },
+  "darkModeDark": {
+    "message": "Always dark"
+  },
+  "darkModeDarkHint": {
+    "message": "Dark regardless of the device setting"
+  },
+  "darkModeOff": {
+    "message": "Off"
+  },
+  "darkModeOffHint": {
+    "message": "Leave Gmail's own theme as it is"
+  },
+  "darkModeHelp": {
+    "message": "Gmail's built-in Dark theme looks best. Pick the theme you use most in Gmail under the gear icon → Theme; the extension converts the page only when that theme doesn't match the mode above."
   }
 }
