@@ -72,16 +72,24 @@ An IIFE with private state: `excludedDomains` (a `Set`) and `enabled`.
 
 `storage.onChanged` (sync area, any of the three relevant keys) removes every chip, reloads settings and re-injects. The popup therefore takes effect immediately in every open Gmail tab.
 
-## Feature 3: Dark mode (`darkmode.js`, `darkmode.css`)
+## Feature 3: Dark mode (Dark Reader)
 
-The styles come from [Gmail Theme Sync & Control](https://github.com/k97/gmail-system-theme-sync-control) (MIT, see `THIRD_PARTY_NOTICES.md`):
+Dark mode is [Dark Reader](https://github.com/darkreader/darkreader) v4.9.135, bundled. Its dynamic mode analyses Gmail's stylesheets and generates a dark version, instead of inverting the page.
 
-- `html` gets `filter: invert(1) hue-rotate(180deg)`, which swaps light and dark while keeping hues recognisable.
-- `img`, `video` and `svg`, plus Gmail's `.qj`, `.aEe` and `.aoH`, get the same filter again so they look normal.
+### Two worlds
 
-All rules sit inside `@media screen and (prefers-color-scheme: dark)` and are scoped to `html.gx-dark-auto`. The browser therefore switches the moment the device does, without any script. `darkmode.js` only sets or removes the class from the `dark_mode` setting, at `document_start` so it is in place before Gmail paints, and again on `storage.onChanged`.
+| Script | World | Role |
+|---|---|---|
+| `darkmode.js` | isolated (with `defaults.js`) | Reads `dark_mode` from sync storage and writes `'auto'` or `'off'` to `data-gx-dark-mode` on `<html>`; updates it on `storage.onChanged` |
+| `vendor/darkreader/darkreader.js`, `gmail-fix.js`, `darkreader-main.js` | `MAIN` (Gmail's page) | Watches that attribute: `'auto'` → `DarkReader.auto({}, GX_DARKREADER_GMAIL_FIX)`, `'off'` → `DarkReader.auto(false)` |
 
-The filter does not know Gmail's own theme. With Gmail's Dark theme selected, dark mode turns Gmail light, so the popup asks users to keep Gmail on Default.
+Dark Reader runs in the page's world because, when it loads, it wraps `chrome.runtime.sendMessage` and `onMessage.addListener` with its own stand-ins. In the isolated world those are the extension's real APIs, shared with `content.js`, so the permalink messages would pass through Dark Reader. A DOM attribute is the simplest channel both worlds can see. `world: "MAIN"` needs Chrome 111 (`minimum_chrome_version`).
+
+Both groups run at `document_start`, so Dark Reader is active before Gmail paints. `DarkReader.auto()` listens to `prefers-color-scheme` itself and switches as soon as the system does. `DarkReader.setFetchMethod(window.fetch)` lets it read cross-origin stylesheets; a fetch Gmail's CSP refuses only means that sheet is skipped.
+
+### Vendored files
+
+`tools/update_darkreader.py <version>` downloads the npm package and the `mail.google.com` entry of Dark Reader's `dynamic-theme-fixes.config` (the same Gmail fixes the extension uses) and writes them to `vendor/darkreader/`. It applies one patch to `darkreader.js`: Dark Reader installs its stylesheet proxy (which catches rules added with `insertRule` and `adoptedStyleSheets`) through an inline `<script>`, and Gmail's Trusted Types policy blocks that. Since the library already runs in the page, the patch calls the proxy function directly. The script stops if a new release changes that code.
 
 ## Popup (`popup/`)
 

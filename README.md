@@ -18,7 +18,7 @@ Copy permanent links to Gmail threads and see at a glance which company an email
 - **What it does:** a Manifest V3 Chrome extension that adds three features to Gmail:
   - **Copy permalink** — a right-click menu item inside an open email that copies a link that keeps working after the thread is archived or relabelled.
   - **Sender domain labels** — a small chip with the sender's favicon and registrable domain (`acme.com` for `news@mail.acme.com`) in front of each subject, in the list and in the open conversation.
-  - **Dark mode that follows the system** — Gmail turns dark when the device is in dark mode, by inverting its colours (styles from [Gmail Theme Sync & Control](https://github.com/k97/gmail-system-theme-sync-control)).
+  - **Dark mode that follows the system** — Gmail turns dark when the device is in dark mode, powered by [Dark Reader](https://github.com/darkreader/darkreader).
 - **What problem it solves:** Gmail's own URL contains the label you opened the thread from (`#inbox/…`), so a copied address breaks as soon as the mail is archived; and Gmail shows sender names, not organisations, which makes it slow to spot who a mail is really from; and Gmail's Dark theme is a fixed choice that ignores the device's light/dark setting.
 - **Real use case:** pasting a link to a customer email into a ticket or chat, and skimming an inbox for mail from a specific supplier.
 
@@ -54,7 +54,7 @@ Beginner-level, click-by-click instructions: [docs/installation.md](docs/install
 
 ## Architecture (summary)
 
-A background service worker owns the "Copy permalink" context menu and builds the link. A content script in every Gmail tab records which thread was right-clicked and performs the clipboard write; a second content script injects sender chips, re-running on a debounced `MutationObserver` because Gmail rewrites its DOM constantly. A popup page edits feature toggles and exclusion lists in `chrome.storage.sync`, which both other parts observe so changes apply without reloading. A third content script, injected at `document_start`, switches on a stylesheet that inverts Gmail inside a `prefers-color-scheme: dark` media query, so the browser follows the system by itself. Details: [docs/architecture.md](docs/architecture.md).
+A background service worker owns the "Copy permalink" context menu and builds the link. A content script in every Gmail tab records which thread was right-clicked and performs the clipboard write; a second content script injects sender chips, re-running on a debounced `MutationObserver` because Gmail rewrites its DOM constantly. A popup page edits feature toggles and exclusion lists in `chrome.storage.sync`, which both other parts observe so changes apply without reloading. For dark mode, a bundled copy of Dark Reader runs in Gmail's page context and follows the system colour scheme; a small isolated content script passes the on/off setting to it. Details: [docs/architecture.md](docs/architecture.md).
 
 ## Project structure
 
@@ -65,8 +65,10 @@ gmail-extension/
 ├── content.js         # Gmail tab: thread token, account, clipboard, toast
 ├── favicon.js         # Gmail tab: sender domain chips
 ├── favicon.css        # chip and toast styles injected into Gmail
-├── darkmode.js        # Gmail tab: dark mode that follows the system
-├── darkmode.css       # dark mode styles (MIT, see THIRD_PARTY_NOTICES.md)
+├── darkmode.js        # Gmail tab: passes the dark mode setting to the page
+├── darkreader-main.js # Gmail page context: runs Dark Reader
+├── vendor/darkreader/ # Dark Reader library and Gmail fixes (MIT)
+├── tools/             # update_darkreader.py
 ├── defaults.js        # storage keys and defaults (shared)
 ├── popup/             # settings UI (also the options page)
 ├── _locales/          # 6 translations

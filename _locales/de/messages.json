@@ -94,6 +94,6 @@
     "message": "Dunkel, wenn Ihr Gerät den Dunkelmodus nutzt, sonst hell"
   },
   "darkModeHelp": {
-    "message": "Gmail wird durch Umkehren der Farben abgedunkelt; Fotos behalten ihre echten Farben. Lassen Sie das Gmail-Design auf Standard, sonst wird es im Dunkelmodus hell."
+    "message": "Die dunkle Version von Gmail erzeugt Dark Reader, die Open-Source-Erweiterung für den Dunkelmodus. Bilder behalten ihre echten Farben."
   }
 }
