@@ -33,11 +33,10 @@ Works automatically. Each subject in the list, and the label strip of an open co
 
 ## Dark mode
 
-By default Gmail follows your device: dark when Windows, macOS or your phone is in dark mode, light otherwise, switching the moment you change the setting.
+On by default. Gmail turns dark when Windows, macOS or your phone is in dark mode, and back to light when it isn't, at the moment you switch.
 
-- If Gmail's own theme already matches (for example you picked **Dark** in Gmail and the device is dark), nothing changes: you see Gmail's real Dark theme.
-- If it doesn't match, the extension converts the page. Photos, avatars and video keep their real colours.
-- Gmail's native Dark theme looks a little better than the conversion. Set the theme you use most in Gmail (gear icon → **Theme**), and let the extension handle the other case.
+- Gmail is darkened by inverting its colours. Photos, avatars and video keep their real colours.
+- Keep Gmail's own theme on **Default** (gear icon → **Theme**). With Gmail's Dark theme selected, dark mode turns it light.
 
 ## Settings
 
@@ -62,11 +61,7 @@ Excluding `example.com` hides chips for all its subdomains. Excluding `sub.examp
 
 ### Dark mode tab
 
-| Choice | Effect |
-|---|---|
-| **Follow system** (default) | Dark when the device uses dark mode, light otherwise |
-| **Always dark** | Dark regardless of the device |
-| **Off** | Gmail's own theme, untouched |
+One switch. On, Gmail follows the device's light or dark setting; off, Gmail stays as it is.
 
 ## Troubleshooting
 
@@ -77,13 +72,12 @@ Excluding `example.com` hides chips for all its subdomains. Excluding `sub.examp
 | "Could not copy the permalink" | The browser refused clipboard access. Click inside the page once and retry. |
 | No chips at all | Check the Sender labels switch; check the domain isn't in either exclusion list; reload Gmail |
 | Chip shows the wrong company in a thread | Usually a thread with several external parties: the first non-excluded participant wins. Exclude the unwanted domain. |
-| Gmail flashes light, then turns dark | First visit with that account, or you just changed Gmail's theme. The extension remembers the theme from then on. |
-| Gmail doesn't follow the system | Check the Dark mode tab is on **Follow system**; check Chrome itself isn't forced to light or dark under Settings → Appearance → Mode |
+| Gmail turns light when the device is dark | Gmail's own theme is set to Dark. Set it to **Default** under the gear icon → **Theme**. |
+| Gmail doesn't follow the system | Check the Dark mode switch is on; check Chrome itself isn't forced to light or dark under Settings → Appearance → Mode |
 | Something stopped working after a Gmail redesign | The extension depends on Gmail's page structure. Check the [issue tracker](https://github.com/impca201/gmail-extension/issues) and install the newest version. |
 
 ## Privacy
 
 - **Copy permalink** reads the thread address and your account address from the page only to build the link; nothing is stored or sent.
 - **Sender labels** load icons from `google.com/s2/favicons`, sending the bare domain (`acme.com`), never the email address.
-- **Dark mode** reads only the colours of the page; it stores which theme Gmail used per account, locally in this browser.
 - **Settings** are stored in Chrome sync storage.

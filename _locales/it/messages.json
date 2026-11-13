@@ -87,28 +87,13 @@
   "tabAppearance": {
     "message": "Modalità scura"
   },
-  "darkModeLegend": {
-    "message": "Aspetto di Gmail"
+  "enableDarkMode": {
+    "message": "Modalità scura"
   },
-  "darkModeSystem": {
-    "message": "Segui il sistema"
-  },
-  "darkModeSystemHint": {
+  "enableDarkModeHint": {
     "message": "Scuro se il dispositivo usa la modalità scura, altrimenti chiaro"
   },
-  "darkModeDark": {
-    "message": "Sempre scuro"
-  },
-  "darkModeDarkHint": {
-    "message": "Scuro indipendentemente dall'impostazione del dispositivo"
-  },
-  "darkModeOff": {
-    "message": "Disattivato"
-  },
-  "darkModeOffHint": {
-    "message": "Lascia invariato il tema di Gmail"
-  },
   "darkModeHelp": {
-    "message": "Il tema scuro integrato di Gmail offre il risultato migliore. Scegli in Gmail, dall'icona a forma di ingranaggio → Tema, quello che usi più spesso: l'estensione converte la pagina solo quando quel tema non corrisponde alla modalità qui sopra."
+    "message": "Gmail viene scurito invertendone i colori; le foto mantengono i colori reali. Lascia il tema di Gmail su Predefinito, altrimenti la modalità scura lo renderà chiaro."
   }
 }

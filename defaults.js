@@ -14,10 +14,14 @@ const GX_DEFAULT_ENABLED = {
   [GX_STORAGE_KEYS.enableSenderLabel]: true,
 };
 
-// Dark mode: 'system' follows the device's light/dark setting, 'dark' always
-// shows Gmail dark, 'off' leaves Gmail's own theme untouched.
-const GX_DARK_MODES = ['system', 'dark', 'off'];
-const GX_DEFAULT_DARK_MODE = 'system';
+// Dark mode: 'auto' follows the device's light/dark setting, 'off' leaves
+// Gmail as it is.
+const GX_DEFAULT_DARK_MODE = 'auto';
+
+// Version 1.3 stored 'system' or 'dark'; both now mean 'auto'.
+function gxNormaliseDarkMode(value) {
+  return value === 'off' ? 'off' : 'auto';
+}
 
 // Common free/shared email providers. Their favicon is the provider's, not the
 // sender's, so showing it would be misleading — excluded by default.
