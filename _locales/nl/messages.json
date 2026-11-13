@@ -94,6 +94,6 @@
     "message": "Donker als je apparaat de donkere modus gebruikt, anders licht"
   },
   "darkModeHelp": {
-    "message": "Gmail wordt donker gemaakt door de kleuren om te keren; foto's behouden hun echte kleuren. Laat het eigen thema van Gmail op Standaard staan, anders maakt de donkere modus het juist licht."
+    "message": "De donkere versie van Gmail wordt gemaakt door Dark Reader, de opensource-extensie voor een donkere modus. Afbeeldingen behouden hun echte kleuren."
   }
 }

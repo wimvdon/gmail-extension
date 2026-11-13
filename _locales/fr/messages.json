@@ -94,6 +94,6 @@
     "message": "Sombre si votre appareil est en mode sombre, clair sinon"
   },
   "darkModeHelp": {
-    "message": "Gmail est assombri en inversant ses couleurs ; les photos gardent leurs vraies couleurs. Laissez le thème de Gmail sur Par défaut, sinon le mode sombre l'éclaircira."
+    "message": "La version sombre de Gmail est générée par Dark Reader, l'extension open source de mode sombre. Les images gardent leurs vraies couleurs."
   }
 }

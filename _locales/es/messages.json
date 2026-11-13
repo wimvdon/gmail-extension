@@ -94,6 +94,6 @@
     "message": "Oscuro si tu dispositivo usa el modo oscuro; claro en caso contrario"
   },
   "darkModeHelp": {
-    "message": "Gmail se oscurece invirtiendo sus colores; las fotos conservan sus colores reales. Deja el tema de Gmail en Predeterminado; si no, el modo oscuro lo aclarará."
+    "message": "La versión oscura de Gmail la genera Dark Reader, la extensión de modo oscuro de código abierto. Las imágenes conservan sus colores reales."
   }
 }

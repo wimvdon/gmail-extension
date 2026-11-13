@@ -94,6 +94,6 @@
     "message": "Scuro se il dispositivo usa la modalità scura, altrimenti chiaro"
   },
   "darkModeHelp": {
-    "message": "Gmail viene scurito invertendone i colori; le foto mantengono i colori reali. Lascia il tema di Gmail su Predefinito, altrimenti la modalità scura lo renderà chiaro."
+    "message": "La versione scura di Gmail è generata da Dark Reader, l'estensione open source per la modalità scura. Le immagini mantengono i colori reali."
   }
 }

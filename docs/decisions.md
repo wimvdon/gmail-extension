@@ -55,6 +55,10 @@ Settings follow the user's Chrome profile across machines. Because every consume
 
 Chrome selects the language automatically. Every lookup has an English fallback in code, and the popup builds the one sentence with bold text from placeholder markers instead of `innerHTML`, avoiding HTML in translation strings.
 
-## Dark mode by inverting Gmail, styles from Gmail Theme Sync & Control
+## Dark mode with Dark Reader
 
-Gmail has no API to switch its own theme. The alternative, clicking through Gmail's theme dialog from a script, was rejected: it is fragile, visible, and changes the theme for every computer on the account. A first version that detected Gmail's theme and converted only on a mismatch looked poor, so the styles were replaced by those of [k97/gmail-system-theme-sync-control](https://github.com/k97/gmail-system-theme-sync-control) (MIT). They live in a static stylesheet behind a `prefers-color-scheme` media query, so following the system needs no script; the only choice offered is on (follow the system) or off.
+Gmail has no API to switch its own theme, and clicking through Gmail's theme dialog from a script was rejected as fragile, visible and account-wide. Two filter-based versions (detect-and-invert, then the styles of [k97/gmail-system-theme-sync-control](https://github.com/k97/gmail-system-theme-sync-control)) looked poor, because inverting a page is a blunt tool. [Dark Reader](https://github.com/darkreader/darkreader) (MIT) generates a proper dark theme from the page's own colours, follows the system through its `auto()` API and ships maintained Gmail fixes. The cost is a 360 KB vendored file.
+
+## Dark Reader in the page's world, with one patch
+
+Loaded next to `content.js`, Dark Reader would wrap the extension's own `chrome.runtime` messaging. In the `MAIN` world it cannot reach those APIs; the setting crosses over as an attribute on `<html>`. Gmail's Trusted Types policy blocks Dark Reader's inline proxy `<script>`, so the vendored copy calls the proxy directly. The patch is applied by `tools/update_darkreader.py`, not by hand, so updates stay reproducible.
