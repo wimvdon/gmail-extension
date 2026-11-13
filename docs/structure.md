@@ -36,7 +36,7 @@ gmail-extension/
 | `vendor/darkreader/` | Gmail's page context | Dark Reader itself | Be edited by hand; rerun `tools/update_darkreader.py` |
 | `defaults.js` | all three contexts | Storage key names, default values and the pure `gxNormaliseDarkMode` | Contain DOM access, since the worker loads it with `importScripts` |
 | `popup/` | action popup and options page | Editing and normalising settings | Talk to Gmail tabs directly; it communicates only through storage |
-| `_locales/` | — | All user-visible strings | — |
+| `_locales/` | none | All user-visible strings | none |
 
 ## Adding things
 

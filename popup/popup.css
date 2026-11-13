@@ -62,7 +62,7 @@ body {
   display: none !important;
 }
 
-/* --- Header ------------------------------------------------------------ */
+/* Header */
 
 .header {
   display: flex;
@@ -81,7 +81,7 @@ body {
   font-weight: 500;
 }
 
-/* --- Tabs -------------------------------------------------------------- */
+/* Tabs */
 
 .tabs {
   display: flex;
@@ -125,7 +125,7 @@ body {
   outline-offset: -2px;
 }
 
-/* --- Panels ------------------------------------------------------------ */
+/* Panels */
 
 .panel {
   padding: 8px 20px 16px;
@@ -162,7 +162,7 @@ body {
   color: var(--on-surface-variant);
 }
 
-/* --- Switch (Chrome cr-toggle style) ----------------------------------- */
+/* Switch (Chrome cr-toggle style) */
 
 .switch {
   appearance: none;
@@ -200,7 +200,7 @@ body {
   transform: translateX(16px);
 }
 
-/* --- Fields ------------------------------------------------------------ */
+/* Fields */
 
 .field {
   margin-bottom: 16px;
@@ -240,7 +240,7 @@ textarea:focus-visible {
   box-shadow: inset 0 0 0 1px var(--primary);
 }
 
-/* --- Buttons ----------------------------------------------------------- */
+/* Buttons */
 
 .actions {
   display: flex;
@@ -299,7 +299,7 @@ textarea:focus-visible {
 .filled-btn:disabled {
   background: var(--hover);
   color: var(--on-surface-variant);
-  cursor: default;
+  cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {

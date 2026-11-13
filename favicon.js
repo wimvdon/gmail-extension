@@ -1,6 +1,6 @@
 // Sender domain labels.
 //
-// Adds a small "label" chip — a domain favicon plus the domain name — as the
+// Adds a small "label" chip (a domain favicon plus the domain name) as the
 // first item among Gmail's own labels, in both the message list and the open
 // conversation view. The plain favicon was too low-res to be useful on its own;
 // pairing it with the domain text makes the sender's origin readable at a glance.
@@ -18,7 +18,7 @@
   const DEBOUNCE_MS = 150;
 
   // Second-level public suffixes where the registrable domain is the last three
-  // labels (e.g. yahoo.co.uk), not the last two. Not exhaustive — it's a small
+  // labels (e.g. yahoo.co.uk), not the last two. Not exhaustive: it's a small
   // heuristic covering the common cases, including the .co.uk default exclusion.
   const MULTI_PART_TLDS = new Set([
     'co.uk', 'org.uk', 'me.uk', 'ltd.uk', 'plc.uk', 'net.uk', 'sch.uk', 'ac.uk', 'gov.uk',
@@ -179,7 +179,7 @@
   // Reconcile the chip under `scope` with `domain`, inserting fresh chips at the
   // front of `anchor`. Gmail recycles row and label-strip elements across
   // navigation, so a stale chip from a previous conversation can linger on a
-  // reused host — comparing the domain rids us of it. A null domain means the
+  // reused host; comparing the domain rids us of it. A null domain means the
   // address hasn't loaded yet, so we keep any existing chip rather than flicker.
   function applyChip(scope, anchor, domain) {
     if (domain === null) return;
@@ -191,7 +191,7 @@
     if (domain) anchor.insertBefore(buildLabel(domain), anchor.firstChild);
   }
 
-  // --- List / label overview ---------------------------------------------
+  // List / label overview
   // Each row's subject cell (.xT) holds an optional labels container (.yi).
   // Inject the chip as the first label there; when a row has no labels we fall
   // back to the cell itself so the chip still leads the subject line.
@@ -228,7 +228,7 @@
     return seen ? '' : null;
   }
 
-  // --- Conversation view --------------------------------------------------
+  // Conversation view
   // The thread's label strip is the parent of the per-label wrappers (.ahR),
   // each of which contains a [data-name] label button. Find those wrappers via
   // the buttons, then prepend the chip to their shared container.

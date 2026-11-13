@@ -2,23 +2,23 @@
 
 Copy permanent links to Gmail threads and see at a glance which company an email comes from.
 
-## 📚 Documentation
+## Documentation
 | | |
 |---|---|
-| [⚙️ Architecture](docs/architecture.md) | Service worker, content scripts, popup and how they talk |
-| [📁 Structure](docs/structure.md) | Project organization and responsibilities |
-| [🚀 Installation](docs/installation.md) | Step-by-step install on Chrome for Windows, updates, removal |
-| [🧠 Technical decisions](docs/decisions.md) | Trade-offs and design justifications |
-| [📖 Usage guide](docs/usage.md) | Copying permalinks, sender labels, settings, troubleshooting |
+| [Architecture](docs/architecture.md) | Service worker, content scripts, popup and how they talk |
+| [Structure](docs/structure.md) | Project organization and responsibilities |
+| [Installation](docs/installation.md) | Step-by-step install on Chrome for Windows, updates, removal |
+| [Technical decisions](docs/decisions.md) | Trade-offs and design justifications |
+| [Usage guide](docs/usage.md) | Copying permalinks, sender labels, settings, troubleshooting |
 
 ---
 
 ## Description
 
 - **What it does:** a Manifest V3 Chrome extension that adds three features to Gmail:
-  - **Copy permalink** — a right-click menu item inside an open email that copies a link that keeps working after the thread is archived or relabelled.
-  - **Sender domain labels** — a small chip with the sender's favicon and registrable domain (`acme.com` for `news@mail.acme.com`) in front of each subject, in the list and in the open conversation.
-  - **Dark mode that follows the system** — Gmail turns dark when the device is in dark mode, powered by [Dark Reader](https://github.com/darkreader/darkreader).
+  - **Copy permalink**: a right-click menu item inside an open email that copies a link that keeps working after the thread is archived or relabelled.
+  - **Sender domain labels**: a small chip with the sender's favicon and registrable domain (`acme.com` for `news@mail.acme.com`) in front of each subject, in the list and in the open conversation.
+  - **Dark mode that follows the system**: Gmail turns dark when the device is in dark mode, powered by [Dark Reader](https://github.com/darkreader/darkreader).
 - **What problem it solves:** Gmail's own URL contains the label you opened the thread from (`#inbox/…`), so a copied address breaks as soon as the mail is archived; and Gmail shows sender names, not organisations, which makes it slow to spot who a mail is really from; and Gmail's Dark theme is a fixed choice that ignores the device's light/dark setting.
 - **Real use case:** pasting a link to a customer email into a ticket or chat, and skimming an inbox for mail from a specific supplier.
 
@@ -38,7 +38,7 @@ Free providers (`gmail.com`, `outlook.com`, `yahoo.com`, …) get no chip by def
 | Category | Technology |
 |---|---|
 | Platform | Chrome Extensions, Manifest V3 (also loads in Edge and Brave) |
-| Language | Plain JavaScript, HTML, CSS — no build step, no dependencies |
+| Language | Plain JavaScript, HTML and CSS; no build step, no dependencies |
 | Chrome APIs | `contextMenus`, `storage.sync`, `i18n`, `runtime`/`tabs` messaging |
 | Web APIs | `MutationObserver`, `navigator.clipboard` with `execCommand('copy')` fallback |
 | External service | Google's public favicon service `https://www.google.com/s2/favicons` |
