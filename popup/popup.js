@@ -1,6 +1,6 @@
 // Popup / options page: three tabs. Permalink holds the context-menu toggle.
 // Sender labels exposes its toggle plus the two editable exclusion lists.
-// Dark mode picks how Gmail follows the system. All persisted to
+// Dark mode turns on Gmail dark mode that follows the system. All persisted to
 // chrome.storage.sync.
 
 const servicesEl = document.getElementById('services');
@@ -9,7 +9,7 @@ const statusEl = document.getElementById('status');
 const saveBtn = document.getElementById('save');
 const permalinkToggle = document.getElementById('enable-permalink');
 const senderLabelToggle = document.getElementById('enable-sender-label');
-const darkModeRadios = [...document.querySelectorAll('input[name="dark-mode"]')];
+const darkModeToggle = document.getElementById('enable-dark-mode');
 
 function t(key, substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || '';
@@ -126,8 +126,8 @@ function load() {
       [GX_STORAGE_KEYS.darkMode]: GX_DEFAULT_DARK_MODE,
     },
     (stored) => {
-      setDarkModeRadio(stored[GX_STORAGE_KEYS.darkMode]);
-      darkModeSaved = darkModeRadios.find((radio) => radio.checked).value;
+      darkModeToggle.checked =
+        gxNormaliseDarkMode(stored[GX_STORAGE_KEYS.darkMode]) === 'auto';
       servicesEl.value = listToLines(stored[GX_STORAGE_KEYS.services]);
       customEl.value = listToLines(stored[GX_STORAGE_KEYS.custom]);
       permalinkToggle.checked = Boolean(stored[GX_STORAGE_KEYS.enablePermalink]);
@@ -163,24 +163,14 @@ function bindToggle(toggle, key) {
 bindToggle(permalinkToggle, GX_STORAGE_KEYS.enablePermalink);
 bindToggle(senderLabelToggle, GX_STORAGE_KEYS.enableSenderLabel);
 
-function setDarkModeRadio(value) {
-  const mode = GX_DARK_MODES.includes(value) ? value : GX_DEFAULT_DARK_MODE;
-  for (const radio of darkModeRadios) radio.checked = radio.value === mode;
-}
-
-// Like the toggles, the mode persists on change and reverts if storing fails.
-let darkModeSaved = GX_DEFAULT_DARK_MODE;
-for (const radio of darkModeRadios) {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    const previous = darkModeSaved;
-    darkModeSaved = radio.value;
-    persist({ [GX_STORAGE_KEYS.darkMode]: radio.value }, null, () => {
-      darkModeSaved = previous;
-      setDarkModeRadio(previous);
-    });
+// Stored as 'auto' / 'off' rather than a boolean, so the setting written by
+// version 1.3 keeps its meaning.
+darkModeToggle.addEventListener('change', () => {
+  const checked = darkModeToggle.checked;
+  persist({ [GX_STORAGE_KEYS.darkMode]: checked ? 'auto' : 'off' }, null, () => {
+    darkModeToggle.checked = !checked;
   });
-}
+});
 
 function save() {
   const services = linesToList(servicesEl.value);

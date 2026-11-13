@@ -87,28 +87,13 @@
   "tabAppearance": {
     "message": "Modo oscuro"
   },
-  "darkModeLegend": {
-    "message": "Apariencia de Gmail"
+  "enableDarkMode": {
+    "message": "Modo oscuro"
   },
-  "darkModeSystem": {
-    "message": "Seguir al sistema"
-  },
-  "darkModeSystemHint": {
+  "enableDarkModeHint": {
     "message": "Oscuro si tu dispositivo usa el modo oscuro; claro en caso contrario"
   },
-  "darkModeDark": {
-    "message": "Siempre oscuro"
-  },
-  "darkModeDarkHint": {
-    "message": "Oscuro, sea cual sea el ajuste del dispositivo"
-  },
-  "darkModeOff": {
-    "message": "Desactivado"
-  },
-  "darkModeOffHint": {
-    "message": "Mantener el tema propio de Gmail"
-  },
   "darkModeHelp": {
-    "message": "El tema oscuro integrado de Gmail es el que mejor se ve. Elige en Gmail, con el icono de rueda dentada → Tema, el que más uses; la extensión solo convierte la página cuando ese tema no coincide con el modo de arriba."
+    "message": "Gmail se oscurece invirtiendo sus colores; las fotos conservan sus colores reales. Deja el tema de Gmail en Predeterminado; si no, el modo oscuro lo aclarará."
   }
 }

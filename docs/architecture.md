@@ -74,21 +74,14 @@ An IIFE with private state: `excludedDomains` (a `Set`) and `enabled`.
 
 ## Feature 3: Dark mode (`darkmode.js`, `darkmode.css`)
 
-Gmail's Dark theme does not follow the device setting, and Gmail offers no API to change themes. The script therefore compares the wanted theme with the one Gmail shows:
+The styles come from [Gmail Theme Sync & Control](https://github.com/k97/gmail-system-theme-sync-control) (MIT, see `THIRD_PARTY_NOTICES.md`):
 
-| Wanted | Gmail theme | Result |
-|---|---|---|
-| dark | dark | Gmail's own Dark theme, untouched |
-| dark | light | converted to dark |
-| light | light | untouched |
-| light | dark | converted to light |
+- `html` gets `filter: invert(1) hue-rotate(180deg)`, which swaps light and dark while keeping hues recognisable.
+- `img`, `video` and `svg`, plus Gmail's `.qj`, `.aEe` and `.aoH`, get the same filter again so they look normal.
 
-*Wanted* is `dark` for **Always dark**, `prefers-color-scheme` for **Follow system**, and nothing for **Off**.
+All rules sit inside `@media screen and (prefers-color-scheme: dark)` and are scoped to `html.gx-dark-auto`. The browser therefore switches the moment the device does, without any script. `darkmode.js` only sets or removes the class from the `dark_mode` setting, at `document_start` so it is in place before Gmail paints, and again on `storage.onChanged`.
 
-- **Detection** — the computed text colour of `[role="main"]` (then `[role="navigation"]`): relative luminance above 0.4 means a dark theme, below 0.2 a light one, anything else or a missing element leaves the current value. Text colour also works for image themes, where the background is a picture. Computed styles ignore CSS filters, so the conversion never affects the measurement.
-- **When** — on a throttled (500 ms) `MutationObserver` over `document.documentElement` (Gmail renders progressively and swaps stylesheets when the theme changes), plus `DOMContentLoaded` and `load`. `matchMedia(...).change` re-applies instantly when the system switches.
-- **Conversion** — `html.gx-dark-invert { filter: invert(1) hue-rotate(180deg) }`. `img`, `video`, `canvas`, `embed`, `object` and elements with an inline `background-image` get the same filter again so photos keep their colours. Gmail's icon sprites (`img[src*="cleardot"]`) are excluded from that, because flipping them back would make them disappear on dark. Screen only; printing is never converted.
-- **No flash** — the script runs at `document_start` and caches the last detected theme per account index (`/mail/u/<n>/`) in `chrome.storage.local` (`gmail_theme_cache`), so the right class is set before Gmail paints. Without a cache entry it assumes Gmail's default light theme.
+The filter does not know Gmail's own theme. With Gmail's Dark theme selected, dark mode turns Gmail light, so the popup asks users to keep Gmail on Default.
 
 ## Popup (`popup/`)
 
@@ -96,7 +89,7 @@ Also registered as `options_ui`. Three WAI-ARIA tabs:
 
 - **Permalink** — one switch.
 - **Sender labels** — a switch plus two textareas (`favicon_exclude_services`, `favicon_exclude_custom`).
-- **Dark mode** — three radio buttons (Follow system, Always dark, Off), stored on change like the switches.
+- **Dark mode** — one switch, stored on change as `'auto'` or `'off'`.
 
 Switches persist on change and revert visually if `storage.sync.set` fails. Lists are saved explicitly (button or Ctrl/Cmd+S); `linesToList` normalises input (strips scheme, local part, path, trailing dot; splits on newline, comma, semicolon, whitespace; de-duplicates), and the textareas are rewritten with what was actually stored. A JSON snapshot comparison drives the "Unsaved changes" state.
 
@@ -108,8 +101,8 @@ Switches persist on change and revert visually if `storage.sync.set` fails. List
 | `enable_sender_label` | boolean | `true` |
 | `favicon_exclude_services` | string[] | 21 free-mail domains in `defaults.js` |
 | `favicon_exclude_custom` | string[] | `[]` |
-| `dark_mode` | `'system'` \| `'dark'` \| `'off'` | `'system'` |
+| `dark_mode` | `'auto'` \| `'off'` | `'auto'` |
 
-`chrome.storage.local` holds one cache that should not sync between computers: `gmail_theme_cache`, an object from account index to `'dark'` or `'light'`.
+Version 1.3 stored `'system'` or `'dark'`; `gxNormaliseDarkMode` reads anything other than `'off'` as `'auto'`.
 
 Readers always pass defaults to `storage.sync.get`, so a fresh install needs no migration and non-array values written by another install are tolerated by `rebuildExclusions`.

@@ -55,14 +55,6 @@ Settings follow the user's Chrome profile across machines. Because every consume
 
 Chrome selects the language automatically. Every lookup has an English fallback in code, and the popup builds the one sentence with bold text from placeholder markers instead of `innerHTML`, avoiding HTML in translation strings.
 
-## Dark mode by converting the page, not by switching Gmail's theme
+## Dark mode by inverting Gmail, styles from Gmail Theme Sync & Control
 
-Gmail's own Dark theme is the best-looking result, so the extension never touches it when it already matches. Switching Gmail's theme automatically was rejected: Gmail has no public API for it, and clicking through the theme dialog from a script would be fragile, visible to the user and would change the setting for every device on the account. A CSS `invert` + `hue-rotate` filter works on any Gmail markup, applies instantly when the system switches, and only affects this browser. The cost is a slightly less polished look than the native theme, which the popup points out.
-
-## Detecting Gmail's theme from text colour
-
-Gmail exposes no flag for the active theme. The text colour of the main area is the one signal that holds for the default, Dark and image themes alike; the background is a picture on image themes. Unclear values (mid-grey, or no main area yet) keep the previous state rather than guess.
-
-## Dark mode at `document_start` with a per-account cache
-
-Running at `document_idle` would show light Gmail first and then flip. The script runs at `document_start` and uses the theme detected last time for that account, kept in `storage.local` because the theme belongs to the Google account and the browser, not to the synced Chrome profile.
+Gmail has no API to switch its own theme. The alternative, clicking through Gmail's theme dialog from a script, was rejected: it is fragile, visible, and changes the theme for every computer on the account. A first version that detected Gmail's theme and converted only on a mismatch looked poor, so the styles were replaced by those of [k97/gmail-system-theme-sync-control](https://github.com/k97/gmail-system-theme-sync-control) (MIT). They live in a static stylesheet behind a `prefers-color-scheme` media query, so following the system needs no script; the only choice offered is on (follow the system) or off.
