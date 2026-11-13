@@ -24,7 +24,7 @@ function gxNormaliseDarkMode(value) {
 }
 
 // Common free/shared email providers. Their favicon is the provider's, not the
-// sender's, so showing it would be misleading — excluded by default.
+// sender's, so showing it would be misleading. Excluded by default.
 const GX_DEFAULT_EXCLUDE_SERVICES = [
   'gmail.com',
   'googlemail.com',
