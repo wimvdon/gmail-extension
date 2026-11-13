@@ -83,5 +83,32 @@
         "content": "$1"
       }
     }
+  },
+  "tabAppearance": {
+    "message": "Donkere modus"
+  },
+  "darkModeLegend": {
+    "message": "Weergave van Gmail"
+  },
+  "darkModeSystem": {
+    "message": "Systeem volgen"
+  },
+  "darkModeSystemHint": {
+    "message": "Donker als je apparaat de donkere modus gebruikt, anders licht"
+  },
+  "darkModeDark": {
+    "message": "Altijd donker"
+  },
+  "darkModeDarkHint": {
+    "message": "Donker, ongeacht de instelling van je apparaat"
+  },
+  "darkModeOff": {
+    "message": "Uit"
+  },
+  "darkModeOffHint": {
+    "message": "Laat het eigen thema van Gmail ongemoeid"
+  },
+  "darkModeHelp": {
+    "message": "Het ingebouwde donkere thema van Gmail ziet er het best uit. Kies in Gmail via het tandwiel → Thema het thema dat je het vaakst gebruikt. De extensie past de pagina alleen aan als dat thema niet overeenkomt met de modus hierboven."
   }
 }

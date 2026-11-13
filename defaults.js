@@ -1,10 +1,11 @@
-// Shared constants for the favicon feature. Loaded by both the content script
-// and the popup so the default exclusion list lives in exactly one place.
+// Shared constants. Loaded by the content scripts, the popup and the service
+// worker so storage keys and defaults live in exactly one place.
 const GX_STORAGE_KEYS = {
   services: 'favicon_exclude_services',
   custom: 'favicon_exclude_custom',
   enablePermalink: 'enable_permalink',
   enableSenderLabel: 'enable_sender_label',
+  darkMode: 'dark_mode',
 };
 
 // Feature toggles default to on, so existing users keep both features.
@@ -12,6 +13,11 @@ const GX_DEFAULT_ENABLED = {
   [GX_STORAGE_KEYS.enablePermalink]: true,
   [GX_STORAGE_KEYS.enableSenderLabel]: true,
 };
+
+// Dark mode: 'system' follows the device's light/dark setting, 'dark' always
+// shows Gmail dark, 'off' leaves Gmail's own theme untouched.
+const GX_DARK_MODES = ['system', 'dark', 'off'];
+const GX_DEFAULT_DARK_MODE = 'system';
 
 // Common free/shared email providers. Their favicon is the provider's, not the
 // sender's, so showing it would be misleading — excluded by default.

@@ -1,0 +1,27 @@
+/* Dark mode conversion, used only when Gmail's own theme doesn't match the
+   wanted mode (see darkmode.js). Inverting and rotating the hue by 180°
+   swaps light and dark while keeping colours recognisable (a blue button
+   stays blue). Media is flipped back so photos and video look normal.
+   Gmail's icon sprites are <img src="…cleardot.gif"> with a CSS background;
+   they are monochrome and must stay converted, or they vanish on dark. */
+
+@media screen {
+  html.gx-dark-invert {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  html.gx-dark-invert img:not([src*="cleardot"]),
+  html.gx-dark-invert video,
+  html.gx-dark-invert canvas,
+  html.gx-dark-invert embed,
+  html.gx-dark-invert object,
+  html.gx-dark-invert [style*="background-image"] {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* An image inside an element that was already flipped back would be
+     flipped twice. */
+  html.gx-dark-invert [style*="background-image"] img {
+    filter: none;
+  }
+}

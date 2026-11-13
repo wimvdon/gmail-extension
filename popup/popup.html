@@ -33,6 +33,16 @@
         tabindex="-1"
         data-i18n="tabLabels"
       >Sender labels</button>
+      <button
+        id="tab-appearance"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-appearance"
+        tabindex="-1"
+        data-i18n="tabAppearance"
+      >Dark mode</button>
     </div>
 
     <section id="panel-permalink" class="panel" role="tabpanel" aria-labelledby="tab-permalink">
@@ -87,6 +97,34 @@
         <span id="status" class="status" role="status" aria-live="polite"></span>
         <button id="save" class="filled-btn" type="button" data-i18n="save" disabled>Save</button>
       </div>
+    </section>
+
+    <section id="panel-appearance" class="panel" role="tabpanel" aria-labelledby="tab-appearance" hidden>
+      <fieldset class="choices">
+        <legend class="visually-hidden" data-i18n="darkModeLegend">Gmail appearance</legend>
+        <label class="row">
+          <span class="row-text">
+            <span class="row-label" data-i18n="darkModeSystem">Follow system</span>
+            <span class="row-sub" data-i18n="darkModeSystemHint"></span>
+          </span>
+          <input class="radio" type="radio" name="dark-mode" value="system" />
+        </label>
+        <label class="row">
+          <span class="row-text">
+            <span class="row-label" data-i18n="darkModeDark">Always dark</span>
+            <span class="row-sub" data-i18n="darkModeDarkHint"></span>
+          </span>
+          <input class="radio" type="radio" name="dark-mode" value="dark" />
+        </label>
+        <label class="row">
+          <span class="row-text">
+            <span class="row-label" data-i18n="darkModeOff">Off</span>
+            <span class="row-sub" data-i18n="darkModeOffHint"></span>
+          </span>
+          <input class="radio" type="radio" name="dark-mode" value="off" />
+        </label>
+      </fieldset>
+      <p class="help" data-i18n="darkModeHelp"></p>
     </section>
 
     <script src="../defaults.js"></script>

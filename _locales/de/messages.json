@@ -83,5 +83,32 @@
         "content": "$1"
       }
     }
+  },
+  "tabAppearance": {
+    "message": "Dunkelmodus"
+  },
+  "darkModeLegend": {
+    "message": "Gmail-Darstellung"
+  },
+  "darkModeSystem": {
+    "message": "System folgen"
+  },
+  "darkModeSystemHint": {
+    "message": "Dunkel, wenn Ihr Gerät den Dunkelmodus nutzt, sonst hell"
+  },
+  "darkModeDark": {
+    "message": "Immer dunkel"
+  },
+  "darkModeDarkHint": {
+    "message": "Dunkel, unabhängig von der Geräteeinstellung"
+  },
+  "darkModeOff": {
+    "message": "Aus"
+  },
+  "darkModeOffHint": {
+    "message": "Das Gmail-Design unverändert lassen"
+  },
+  "darkModeHelp": {
+    "message": "Das integrierte dunkle Design von Gmail sieht am besten aus. Wählen Sie in Gmail über das Zahnradsymbol → Design das Design, das Sie am häufigsten nutzen. Die Erweiterung wandelt die Seite nur um, wenn dieses Design nicht zum oben gewählten Modus passt."
   }
 }

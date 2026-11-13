@@ -83,5 +83,32 @@
         "content": "$1"
       }
     }
+  },
+  "tabAppearance": {
+    "message": "Modo oscuro"
+  },
+  "darkModeLegend": {
+    "message": "Apariencia de Gmail"
+  },
+  "darkModeSystem": {
+    "message": "Seguir al sistema"
+  },
+  "darkModeSystemHint": {
+    "message": "Oscuro si tu dispositivo usa el modo oscuro; claro en caso contrario"
+  },
+  "darkModeDark": {
+    "message": "Siempre oscuro"
+  },
+  "darkModeDarkHint": {
+    "message": "Oscuro, sea cual sea el ajuste del dispositivo"
+  },
+  "darkModeOff": {
+    "message": "Desactivado"
+  },
+  "darkModeOffHint": {
+    "message": "Mantener el tema propio de Gmail"
+  },
+  "darkModeHelp": {
+    "message": "El tema oscuro integrado de Gmail es el que mejor se ve. Elige en Gmail, con el icono de rueda dentada → Tema, el que más uses; la extensión solo convierte la página cuando ese tema no coincide con el modo de arriba."
   }
 }
