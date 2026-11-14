@@ -33,15 +33,7 @@
     "message": "Voegt Permalink kopiëren toe aan het rechtermuisknopmenu in Gmail"
   },
   "permalinkHelp": {
-    "message": "Klik met de rechtermuisknop op een geopende e-mail en kies $STRONG_OPEN$Permalink kopiëren$STRONG_CLOSE$ om een vaste link naar die thread te kopiëren. De link werkt vanuit elke map of elk label en opent in het juiste account.",
-    "placeholders": {
-      "strong_open": {
-        "content": "$1"
-      },
-      "strong_close": {
-        "content": "$2"
-      }
-    }
+    "message": "De link werkt vanuit elke map of elk label en opent in het juiste account."
   },
   "enableSenderLabel": {
     "message": "Domeinlabels van afzenders"
@@ -50,7 +42,7 @@
     "message": "Toont de favicon en het domein van de afzender als eerste label"
   },
   "senderLabelHelp": {
-    "message": "Onderstaande domeinen worden overgeslagen. Eén domein per regel."
+    "message": "Onderstaande domeinen worden overgeslagen."
   },
   "excludedServices": {
     "message": "Uitgesloten e-maildiensten"

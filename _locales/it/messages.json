@@ -33,15 +33,7 @@
     "message": "Aggiunge Copia permalink al menu contestuale di Gmail"
   },
   "permalinkHelp": {
-    "message": "Fai clic con il tasto destro su un'email aperta e scegli $STRONG_OPEN$Copia permalink$STRONG_CLOSE$ per copiare un link stabile a quel thread. Il link funziona da qualsiasi cartella o etichetta e si apre nell'account giusto.",
-    "placeholders": {
-      "strong_open": {
-        "content": "$1"
-      },
-      "strong_close": {
-        "content": "$2"
-      }
-    }
+    "message": "Il link funziona da qualsiasi cartella o etichetta e si apre nell'account giusto."
   },
   "enableSenderLabel": {
     "message": "Etichette del dominio"
@@ -50,7 +42,7 @@
     "message": "Mostra la favicon e il dominio del mittente come prima etichetta"
   },
   "senderLabelHelp": {
-    "message": "I domini elencati qui sotto vengono ignorati. Inserisci un dominio per riga."
+    "message": "I domini elencati qui sotto vengono ignorati."
   },
   "excludedServices": {
     "message": "Servizi email esclusi"

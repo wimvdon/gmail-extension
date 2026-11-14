@@ -33,15 +33,7 @@
     "message": "Ajoute Copier le permalien au menu contextuel de Gmail"
   },
   "permalinkHelp": {
-    "message": "Faites un clic droit sur un e-mail ouvert et choisissez $STRONG_OPEN$Copier le permalien$STRONG_CLOSE$ pour copier un lien stable vers ce fil. Le lien fonctionne depuis n'importe quel dossier ou libellé et s'ouvre dans le bon compte.",
-    "placeholders": {
-      "strong_open": {
-        "content": "$1"
-      },
-      "strong_close": {
-        "content": "$2"
-      }
-    }
+    "message": "Le lien fonctionne depuis n'importe quel dossier ou libellé et s'ouvre dans le bon compte."
   },
   "enableSenderLabel": {
     "message": "Libellés de domaine"
@@ -50,7 +42,7 @@
     "message": "Affiche le favicon et le domaine de l'expéditeur comme premier libellé"
   },
   "senderLabelHelp": {
-    "message": "Les domaines ci-dessous sont ignorés. Saisissez un domaine par ligne."
+    "message": "Les domaines ci-dessous sont ignorés."
   },
   "excludedServices": {
     "message": "Services de messagerie exclus"
