@@ -33,15 +33,7 @@
     "message": "Adds Copy permalink to the right-click menu in Gmail"
   },
   "permalinkHelp": {
-    "message": "Right-click an open email and choose $STRONG_OPEN$Copy permalink$STRONG_CLOSE$ to copy a stable link to that thread. The link works from any folder or label and opens in the right account.",
-    "placeholders": {
-      "strong_open": {
-        "content": "$1"
-      },
-      "strong_close": {
-        "content": "$2"
-      }
-    }
+    "message": "The link keeps working from any folder or label and opens in the right account."
   },
   "enableSenderLabel": {
     "message": "Sender domain labels"
@@ -50,7 +42,7 @@
     "message": "Shows the sender's favicon and domain as the first label"
   },
   "senderLabelHelp": {
-    "message": "Domains listed below are skipped. Enter one domain per line."
+    "message": "Domains listed below are skipped."
   },
   "excludedServices": {
     "message": "Excluded email services"

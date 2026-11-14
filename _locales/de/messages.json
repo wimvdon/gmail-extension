@@ -33,15 +33,7 @@
     "message": "Fügt „Permalink kopieren“ zum Kontextmenü in Gmail hinzu"
   },
   "permalinkHelp": {
-    "message": "Klicken Sie mit der rechten Maustaste auf eine geöffnete E-Mail und wählen Sie $STRONG_OPEN$Permalink kopieren$STRONG_CLOSE$, um einen dauerhaften Link zu diesem Thread zu kopieren. Der Link funktioniert aus jedem Ordner und Label und öffnet sich im richtigen Konto.",
-    "placeholders": {
-      "strong_open": {
-        "content": "$1"
-      },
-      "strong_close": {
-        "content": "$2"
-      }
-    }
+    "message": "Der Link funktioniert aus jedem Ordner und Label und öffnet sich im richtigen Konto."
   },
   "enableSenderLabel": {
     "message": "Absender-Domain-Labels"
@@ -50,7 +42,7 @@
     "message": "Zeigt Favicon und Domain des Absenders als erstes Label an"
   },
   "senderLabelHelp": {
-    "message": "Die unten aufgeführten Domains werden übersprungen. Eine Domain pro Zeile."
+    "message": "Die unten aufgeführten Domains werden übersprungen."
   },
   "excludedServices": {
     "message": "Ausgeschlossene E-Mail-Dienste"

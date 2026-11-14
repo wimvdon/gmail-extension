@@ -29,14 +29,7 @@ function localize() {
     el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
   }
 
-  // Bold the menu item name inside the help sentence without using innerHTML:
-  // split the message on placeholder markers and build the nodes.
-  const help = document.getElementById('permalink-help');
-  const [before, bold, after] = t('permalinkHelp', ['\u0001', '\u0002'])
-    .split(/[\u0001\u0002]/);
-  const strong = document.createElement('strong');
-  strong.textContent = bold || '';
-  help.replaceChildren(before || '', strong, after || '');
+  document.getElementById('permalink-help').textContent = t('permalinkHelp');
 }
 
 // Accept pasted addresses or URLs as well as bare domains, and drop

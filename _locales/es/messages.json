@@ -33,15 +33,7 @@
     "message": "Añade Copiar enlace permanente al menú contextual de Gmail"
   },
   "permalinkHelp": {
-    "message": "Haz clic con el botón derecho en un correo abierto y elige $STRONG_OPEN$Copiar enlace permanente$STRONG_CLOSE$ para copiar un enlace estable a ese hilo. El enlace funciona desde cualquier carpeta o etiqueta y se abre en la cuenta correcta.",
-    "placeholders": {
-      "strong_open": {
-        "content": "$1"
-      },
-      "strong_close": {
-        "content": "$2"
-      }
-    }
+    "message": "El enlace funciona desde cualquier carpeta o etiqueta y se abre en la cuenta correcta."
   },
   "enableSenderLabel": {
     "message": "Etiquetas de dominio"
@@ -50,7 +42,7 @@
     "message": "Muestra el favicon y el dominio del remitente como primera etiqueta"
   },
   "senderLabelHelp": {
-    "message": "Los dominios de abajo se omiten. Escribe un dominio por línea."
+    "message": "Los dominios de abajo se omiten."
   },
   "excludedServices": {
     "message": "Servicios de correo excluidos"
