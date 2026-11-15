@@ -86,6 +86,6 @@
     "message": "Sombre si votre appareil est en mode sombre, clair sinon"
   },
   "darkModeHelp": {
-    "message": "La version sombre de Gmail est générée par Dark Reader, l'extension open source de mode sombre. Les images gardent leurs vraies couleurs."
+    "message": "La version sombre de Gmail vient de Gmail Auto Dark Mode, une extension open source qui inverse la page. Les images gardent leurs vraies couleurs."
   }
 }

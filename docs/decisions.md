@@ -55,13 +55,15 @@ Settings follow the user's Chrome profile across machines. Because every consume
 
 Chrome selects the language automatically. Every lookup has an English fallback in code, and the popup builds the one sentence with bold text from placeholder markers instead of `innerHTML`, avoiding HTML in translation strings.
 
-## Dark mode with Dark Reader
+## Dark mode with Gmail Auto Dark Mode (2026-11-15)
 
-Gmail has no API to switch its own theme, and clicking through Gmail's theme dialog from a script was rejected as fragile, visible and account-wide. Two filter-based versions (detect-and-invert, then the styles of [k97/gmail-system-theme-sync-control](https://github.com/k97/gmail-system-theme-sync-control)) looked poor, because inverting a page is a blunt tool. [Dark Reader](https://github.com/darkreader/darkreader) (MIT) generates a proper dark theme from the page's own colours, follows the system through its `auto()` API and ships maintained Gmail fixes. The cost is a 360 KB vendored file.
+Gmail has no API to switch its own theme, and clicking through Gmail's theme dialog from a script was rejected as fragile, visible and account-wide. Earlier versions used two simple filter-based approaches, then [Dark Reader](https://github.com/darkreader/darkreader). Version 1.6 replaces Dark Reader with [renefs/gmail-auto-dark-mode](https://github.com/renefs/gmail-auto-dark-mode) (MIT). It is still a page-wide filter, but a tuned one: a softer filter chain, an exact inverse for images, and per-icon detection so Gmail's monochrome glyphs stay readable. It is 20 KB instead of 360 KB, runs in the isolated world with no Trusted Types patch, and covers Gmail's side panel apps.
 
-## Dark Reader in the page's world, with one patch
+The cost is host access: the side panel (Keep, Calendar, Tasks, Contacts) and the apps menu are iframes on other Google domains, so the content script has to match those domains with `all_frames`. On those sites it exits at once unless the frame sits inside Gmail.
 
-Loaded next to `content.js`, Dark Reader would wrap the extension's own `chrome.runtime` messaging. In the `MAIN` world it cannot reach those APIs; the setting crosses over as an attribute on `<html>`. Gmail's Trusted Types policy blocks Dark Reader's inline proxy `<script>`, so the vendored copy calls the proxy directly. The patch is applied by `tools/update_darkreader.py`, not by hand, so updates stay reproducible.
+## Vendored, with three marked patches
+
+`vendor/gmail-auto-dark-mode/content.js` is upstream's `extension/content.js` with three patches, each marked `gx patch` and listed in `THIRD_PARTY_NOTICES.md`: the on/off setting gates the theme, turning it off also cleans up subframe styles (upstream leaves those behind), and `darkmode.js` gets a hook to re-apply. To update, copy the new upstream file over it and re-apply the patches.
 
 ## Darker field edges than Chrome's settings (2026-11-13)
 

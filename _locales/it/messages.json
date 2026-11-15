@@ -86,6 +86,6 @@
     "message": "Scuro se il dispositivo usa la modalità scura, altrimenti chiaro"
   },
   "darkModeHelp": {
-    "message": "La versione scura di Gmail è generata da Dark Reader, l'estensione open source per la modalità scura. Le immagini mantengono i colori reali."
+    "message": "La versione scura di Gmail proviene da Gmail Auto Dark Mode, un'estensione open source che inverte la pagina. Le immagini mantengono i colori reali."
   }
 }

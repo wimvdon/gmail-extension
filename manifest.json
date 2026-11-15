@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.5",
+  "version": "1.6",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "permissions": [
@@ -18,25 +18,27 @@
   "content_scripts": [
     {
       "matches": [
-        "https://mail.google.com/*"
+        "https://mail.google.com/*",
+        "https://chat.google.com/*",
+        "https://ogs.google.com/*",
+        "https://ogb.google.com/*",
+        "https://www.google.com/*",
+        "https://keep.google.com/*",
+        "https://calendar.google.com/*",
+        "https://contacts.google.com/*",
+        "https://tasks.google.com/*",
+        "https://assistant.google.com/*",
+        "https://docs.google.com/*",
+        "https://drive.google.com/*"
       ],
       "js": [
         "defaults.js",
-        "darkmode.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "https://mail.google.com/*"
-      ],
-      "js": [
-        "vendor/darkreader/darkreader.js",
-        "vendor/darkreader/gmail-fix.js",
-        "darkreader-main.js"
+        "darkmode.js",
+        "vendor/gmail-auto-dark-mode/content.js"
       ],
       "run_at": "document_start",
-      "world": "MAIN"
+      "all_frames": true,
+      "match_about_blank": true
     },
     {
       "matches": [
@@ -69,6 +71,5 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  },
-  "minimum_chrome_version": "111"
+  }
 }

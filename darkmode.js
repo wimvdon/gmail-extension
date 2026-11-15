@@ -1,17 +1,16 @@
-// Dark mode, following the system, powered by Dark Reader.
+// Dark mode, following the system, powered by Gmail Auto Dark Mode
+// (vendor/gmail-auto-dark-mode/content.js, which loads right after this file).
 //
-// This isolated-world script reads the setting and hands it to
-// darkreader-main.js, which runs Dark Reader in the page's own context, through
-// an attribute on <html>. It runs at document_start so Dark Reader starts
-// before Gmail paints.
+// Runs at document_start in Gmail and in the Google frames embedded in it. It
+// reads the on/off setting into window.gxDarkModeEnabled, which the vendored
+// script checks, and asks that script to re-apply whenever the setting changes.
 
 (function () {
   'use strict';
 
-  const ATTRIBUTE = 'data-gx-dark-mode';
-
   function apply(value) {
-    document.documentElement.setAttribute(ATTRIBUTE, gxNormaliseDarkMode(value));
+    window.gxDarkModeEnabled = gxNormaliseDarkMode(value) === 'auto';
+    if (typeof window.gxAutoDarkRefresh === 'function') window.gxAutoDarkRefresh();
   }
 
   chrome.storage.sync.get(
