@@ -86,6 +86,6 @@
     "message": "Dunkel, wenn Ihr Gerät den Dunkelmodus nutzt, sonst hell"
   },
   "darkModeHelp": {
-    "message": "Die dunkle Version von Gmail erzeugt Dark Reader, die Open-Source-Erweiterung für den Dunkelmodus. Bilder behalten ihre echten Farben."
+    "message": "Die dunkle Version von Gmail stammt von Gmail Auto Dark Mode, einer Open-Source-Erweiterung, die die Seite invertiert. Bilder behalten ihre echten Farben."
   }
 }

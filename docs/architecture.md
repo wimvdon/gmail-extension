@@ -72,24 +72,26 @@ An IIFE with private state: `excludedDomains` (a `Set`) and `enabled`.
 
 `storage.onChanged` (sync area, any of the three relevant keys) removes every chip, reloads settings and re-injects. The popup therefore takes effect immediately in every open Gmail tab.
 
-## Feature 3: Dark mode (Dark Reader)
+## Feature 3: Dark mode (Gmail Auto Dark Mode)
 
-Dark mode is [Dark Reader](https://github.com/darkreader/darkreader) v4.9.135, bundled. Its dynamic mode analyses Gmail's stylesheets and generates a dark version, instead of inverting the page.
+Dark mode is [Gmail Auto Dark Mode](https://github.com/renefs/gmail-auto-dark-mode) v1.0.9, bundled as `vendor/gmail-auto-dark-mode/content.js`. While the system is dark, it puts a filter on `<html>` (`invert(1) hue-rotate(180deg) brightness(1.2) contrast(0.85) saturate(1.1)`) and applies the exact inverse chain to images, video, canvas, SVG and background images, so they keep their real colours.
 
-### Two worlds
+### Scripts
 
-| Script | World | Role |
-|---|---|---|
-| `darkmode.js` | isolated (with `defaults.js`) | Reads `dark_mode` from sync storage and writes `'auto'` or `'off'` to `data-gx-dark-mode` on `<html>`; updates it on `storage.onChanged` |
-| `vendor/darkreader/darkreader.js`, `gmail-fix.js`, `darkreader-main.js` | `MAIN` (Gmail's page) | Watches that attribute: `'auto'` → `DarkReader.auto({}, GX_DARKREADER_GMAIL_FIX)`, `'off'` → `DarkReader.auto(false)` |
+| Script | Role |
+|---|---|
+| `defaults.js`, `darkmode.js` | Read `dark_mode` from sync storage into `window.gxDarkModeEnabled`; on `storage.onChanged`, update it and call `window.gxAutoDarkRefresh()` |
+| `vendor/gmail-auto-dark-mode/content.js` | Applies the theme while `gxDarkModeEnabled` is true and `prefers-color-scheme` is dark; switches the moment the system does |
 
-Dark Reader runs in the page's world because, when it loads, it wraps `chrome.runtime.sendMessage` and `onMessage.addListener` with its own stand-ins. In the isolated world those are the extension's real APIs, shared with `content.js`, so the permalink messages would pass through Dark Reader. A DOM attribute is the simplest channel both worlds can see. `world: "MAIN"` needs Chrome 111 (`minimum_chrome_version`).
+All three load at `document_start` in the isolated world, in every frame (`all_frames`, `match_about_blank`), so the theme is on before Gmail paints.
 
-Both groups run at `document_start`, so Dark Reader is active before Gmail paints. `DarkReader.auto()` listens to `prefers-color-scheme` itself and switches as soon as the system does. `DarkReader.setFetchMethod(window.fetch)` lets it read cross-origin stylesheets; a fetch Gmail's CSP refuses only means that sheet is skipped.
+### Frames
 
-### Vendored files
+Gmail's side panel (Keep, Calendar, Tasks, Contacts), Chat and the apps menu are iframes on other Google domains. The top frame's filter already inverts them, so their images need counter-inverting too. The manifest therefore matches those domains; the vendored script exits immediately unless the frame is inside Gmail. The top frame tells child frames by `postMessage` whether dark mode is active, and injects the counter-invert styles directly into same-origin `about:blank` frames.
 
-`tools/update_darkreader.py <version>` downloads the npm package and the `mail.google.com` entry of Dark Reader's `dynamic-theme-fixes.config` (the same Gmail fixes the extension uses) and writes them to `vendor/darkreader/`. It applies one patch to `darkreader.js`: Dark Reader installs its stylesheet proxy (which catches rules added with `insertRule` and `adoptedStyleSheets`) through an inline `<script>`, and Gmail's Trusted Types policy blocks that. Since the library already runs in the page, the patch calls the proxy function directly. The script stops if a new release changes that code.
+### Icons
+
+The vendored script tags Gmail's monochrome icons (gstatic sprites with a dark colour token in the file name, and single-colour inline SVGs) so they are left inverted and stay light on the dark page. Everything with its own colours (avatars, logos, photos) is counter-inverted. A 500 ms interval and a `MutationObserver` keep this up to date as Gmail rewrites its DOM.
 
 ## Popup (`popup/`)
 

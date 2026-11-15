@@ -86,6 +86,6 @@
     "message": "Donker als je apparaat de donkere modus gebruikt, anders licht"
   },
   "darkModeHelp": {
-    "message": "De donkere versie van Gmail wordt gemaakt door Dark Reader, de opensource-extensie voor een donkere modus. Afbeeldingen behouden hun echte kleuren."
+    "message": "De donkere versie van Gmail komt van Gmail Auto Dark Mode, een opensource-extensie die de pagina omkeert. Afbeeldingen behouden hun echte kleuren."
   }
 }
