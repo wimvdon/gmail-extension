@@ -1,8 +1,11 @@
 /* Follows the Material look of Chrome's own settings pages (chrome://settings)
-   so the popup feels native in Chromium browsers, in both light and dark mode. */
+   so the popup feels native in Chromium browsers, in both light and dark mode.
+   Two tones: a tinted page, and each group of settings in a rounded card with an
+   icon at the start of every row. */
 
 :root {
   color-scheme: light dark;
+  --page: #f0f4f9;
   --surface: #ffffff;
   --on-surface: #1f1f1f;
   --on-surface-variant: #474747;
@@ -13,6 +16,9 @@
   --primary-container: #d3e3fd;
   --hover: rgba(31, 31, 31, 0.08);
   --error: #b3261e;
+  --error-container: #f9dedc;
+  --on-error-container: #410e0b;
+  --radius-card: 16px;
   --switch-track-off: #e3e3e3;
   --switch-thumb-off: #747775;
   --radius: 8px;
@@ -20,6 +26,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --page: #131314;
     --surface: #1f1f1f;
     --on-surface: #e3e3e3;
     --on-surface-variant: #c4c7c5;
@@ -30,6 +37,8 @@
     --primary-container: #0842a0;
     --hover: rgba(227, 227, 227, 0.08);
     --error: #f2b8b5;
+    --error-container: #8c1d18;
+    --on-error-container: #f9dedc;
     --switch-track-off: #444746;
     --switch-thumb-off: #8e918f;
   }
@@ -42,7 +51,7 @@
 html,
 body {
   margin: 0;
-  background: var(--surface);
+  background: var(--page);
 }
 
 body {
@@ -68,7 +77,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 20px 10px;
+  padding: 16px 20px 8px;
 }
 
 .header-icon {
@@ -77,15 +86,16 @@ body {
 
 .title {
   margin: 0;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* Tabs */
 
 .tabs {
   display: flex;
-  padding: 0 8px;
+  padding: 0 12px;
   border-bottom: 1px solid var(--divider);
 }
 
@@ -100,6 +110,7 @@ body {
   font: inherit;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 120ms ease;
 }
 
 .tab:hover {
@@ -128,27 +139,48 @@ body {
 /* Panels */
 
 .panel {
-  padding: 8px 20px 16px;
+  padding: 16px;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.card > * + * {
+  border-top: 1px solid var(--divider);
+}
+
+.card + .card {
+  margin-top: 12px;
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--on-surface-variant);
 }
 
 .row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--divider);
+  min-height: 60px;
+  padding: 10px 16px;
   cursor: pointer;
 }
 
 .row-text {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
 .row-label {
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .row-sub {
@@ -158,7 +190,7 @@ body {
 }
 
 .help {
-  margin: 12px 0 16px;
+  margin: 12px 16px 16px;
   color: var(--on-surface-variant);
 }
 
@@ -203,7 +235,18 @@ body {
 /* Fields */
 
 .field {
-  margin-bottom: 16px;
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.field > .icon {
+  margin-top: 2px;
+}
+
+.field-body {
+  flex: 1;
+  min-width: 0;
 }
 
 .field-head {
@@ -247,6 +290,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
+  margin-top: 12px;
 }
 
 .status {
@@ -255,7 +299,14 @@ textarea:focus-visible {
 }
 
 .status.is-error {
-  color: var(--error);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.status.is-error:empty {
+  display: none;
 }
 
 .text-btn,
@@ -267,6 +318,7 @@ textarea:focus-visible {
   font: inherit;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
 }
 
 .field-head label {
@@ -304,7 +356,10 @@ textarea:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .switch,
-  .switch::before {
+  .switch::before,
+  .tab,
+  .text-btn,
+  .filled-btn {
     transition: none;
   }
 }

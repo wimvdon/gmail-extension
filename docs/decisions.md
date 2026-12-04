@@ -68,3 +68,7 @@ The cost is host access: the side panel (Keep, Calendar, Tasks, Contacts) and th
 ## Darker field edges than Chrome's settings (2026-11-13)
 
 The popup copies Chrome's settings look, but Chrome's field outline (`#c7c7c7` light, `#5e5e5e` dark) is 1.7:1 and 2.5:1 against the popup, under WCAG's 3:1 for the edge of a text field. `--outline` is `#8f8f8f` (3.2:1) and `#7a7a7a` (3.8:1) instead; nothing else changed.
+
+## Cards on a tinted page (2026-12-04)
+
+The popup keeps Chrome's Material look and takes over a few ideas the owner's other apps share: the page is tinted and each group of settings sits in a white rounded card, every row and field starts with a line icon, the title is bold, and an error is a tinted bar instead of red text. The icons are inline SVG in `popup.html`, so nothing extra is loaded. In dark mode the page is `#131314` and the cards `#1f1f1f`, so cards are the lighter tone in both modes.

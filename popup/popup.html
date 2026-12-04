@@ -46,27 +46,36 @@
     </div>
 
     <section id="panel-permalink" class="panel" role="tabpanel" aria-labelledby="tab-permalink">
+      <div class="card">
       <label class="row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.2 1.2M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.2-1.2" /></svg>
         <span class="row-text">
           <span class="row-label" data-i18n="enablePermalink">Copy permalink</span>
           <span class="row-sub" data-i18n="enablePermalinkHint"></span>
         </span>
         <input id="enable-permalink" class="switch" type="checkbox" role="switch" />
       </label>
+      </div>
       <p id="permalink-help" class="help"></p>
     </section>
 
     <section id="panel-labels" class="panel" role="tabpanel" aria-labelledby="tab-labels" hidden>
+      <div class="card">
       <label class="row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a1 1 0 0 1 1-1h10l5 7-5 7H5a1 1 0 0 1-1-1z" /></svg>
         <span class="row-text">
           <span class="row-label" data-i18n="enableSenderLabel">Sender domain labels</span>
           <span class="row-sub" data-i18n="enableSenderLabelHint"></span>
         </span>
         <input id="enable-sender-label" class="switch" type="checkbox" role="switch" />
       </label>
+      </div>
       <p class="help" data-i18n="senderLabelHelp"></p>
 
+      <div class="card">
       <div class="field">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+        <div class="field-body">
         <div class="field-head">
           <label for="services" data-i18n="excludedServices">Excluded email services</label>
           <button id="reset-services" class="text-btn" type="button" data-i18n="resetDefaults">
@@ -80,9 +89,12 @@
           autocapitalize="off"
           data-i18n-placeholder="servicesPlaceholder"
         ></textarea>
+        </div>
       </div>
 
       <div class="field">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18" /></svg>
+        <div class="field-body">
         <label for="custom" data-i18n="excludedCustom">Excluded custom domains</label>
         <textarea
           id="custom"
@@ -91,6 +103,8 @@
           autocapitalize="off"
           data-i18n-placeholder="customPlaceholder"
         ></textarea>
+        </div>
+      </div>
       </div>
 
       <div class="actions">
@@ -100,13 +114,16 @@
     </section>
 
     <section id="panel-appearance" class="panel" role="tabpanel" aria-labelledby="tab-appearance" hidden>
+      <div class="card">
       <label class="row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" /></svg>
         <span class="row-text">
           <span class="row-label" data-i18n="enableDarkMode">Dark mode</span>
           <span class="row-sub" data-i18n="enableDarkModeHint"></span>
         </span>
         <input id="enable-dark-mode" class="switch" type="checkbox" role="switch" />
       </label>
+      </div>
       <p class="help" data-i18n="darkModeHelp"></p>
     </section>
 
