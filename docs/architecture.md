@@ -91,7 +91,7 @@ Gmail's side panel (Keep, Calendar, Tasks, Contacts), Chat and the apps menu are
 
 ### Icons
 
-The vendored script tags Gmail's monochrome icons (gstatic sprites with a dark colour token in the file name, and single-colour inline SVGs) so they are left inverted and stay light on the dark page. Everything with its own colours (avatars, logos, photos) is counter-inverted. A 500 ms interval and a `MutationObserver` keep this up to date as Gmail rewrites its DOM.
+The vendored script tags Gmail's monochrome icons (gstatic sprites with a dark colour token in the file name, and single-colour inline SVGs) so they are left inverted and stay light on the dark page. Everything with its own colours (avatars, logos, photos) is counter-inverted. A 500 ms interval (only while the dark theme is on) and a `MutationObserver` keep this up to date as Gmail rewrites its DOM.
 
 ## Popup (`popup/`)
 
