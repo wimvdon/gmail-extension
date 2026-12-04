@@ -87,5 +87,8 @@
   },
   "darkModeHelp": {
     "message": "La versione scura di Gmail proviene da Gmail Auto Dark Mode, un'estensione open source che inverte la pagina. Le immagini mantengono i colori reali."
+  },
+  "reloadTabHint": {
+    "message": "Ricarica questa scheda di Gmail per copiare i permalink"
   }
 }

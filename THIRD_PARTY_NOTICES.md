@@ -2,11 +2,12 @@
 
 ## Gmail Auto Dark Mode
 
-Dark mode is powered by [Gmail Auto Dark Mode](https://github.com/renefs/gmail-auto-dark-mode) v1.0.9 (commit `9adaced`), vendored as `vendor/gmail-auto-dark-mode/content.js`. Three patches, each marked `gx patch` in the file:
+Dark mode is powered by [Gmail Auto Dark Mode](https://github.com/renefs/gmail-auto-dark-mode) v1.0.9 (commit `9adaced`), vendored as `vendor/gmail-auto-dark-mode/content.js`. Four patches, each marked `gx patch` in the file:
 
 1. Dark mode also requires the extension's own on/off setting, which `darkmode.js` provides.
 2. Turning dark mode off also removes the styles it injected into same-origin subframes.
 3. `window.gxAutoDarkRefresh()` lets `darkmode.js` re-apply the theme when the setting changes.
+4. The script's 500 ms interval only runs while the dark theme is active. Upstream keeps it running in every Gmail tab and frame, also in light mode. When updating the vendored file, re-apply this patch (search for `gx patch 4`).
 
 ```text
 MIT License

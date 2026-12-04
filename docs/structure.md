@@ -2,7 +2,7 @@
 
 ```
 gmail-extension/
-├── manifest.json            # MV3 manifest (version 1.6)
+├── manifest.json            # MV3 manifest (version 1.7)
 ├── background.js            # service worker
 ├── content.js               # content script: permalink side
 ├── favicon.js               # content script: sender chips

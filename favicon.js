@@ -211,21 +211,29 @@
   // previously-viewed conversations in the DOM, so searching the whole document
   // would pick an earlier thread's sender (the "cached label" bug). Climb from
   // the label strip until an ancestor contains a *visible* addressed element:
-  // the prior thread's senders are hidden, so they're skipped, and a shared
-  // ancestor no longer leaks the wrong domain.
+  // the prior thread's senders are hidden, so they're skipped.
+  //
+  // The climb stops at the first ancestor that has any such element: that is
+  // the thread. Climbing on when all of its senders are excluded used to reach
+  // whatever else is on screen (the message list beside the thread in split
+  // view, the recipients of a compose window) and show a stranger's domain.
+  // Addresses in list rows and in compose windows are skipped as well, in case
+  // Gmail nests the thread closer to them than expected.
+  const OUTSIDE_THREAD = '[role="row"], [role="dialog"], form';
   function conversationSenderDomainFor(host) {
-    let seen = false;
     for (let node = host; node && node !== document.body; node = node.parentElement) {
+      let seen = false;
       for (const el of node.querySelectorAll('[email]')) {
-        if (!isVisible(el)) continue;
+        if (!isVisible(el) || el.closest(OUTSIDE_THREAD)) continue;
         seen = true;
         const domain = usableDomain(el.getAttribute('email'));
         if (domain) return domain;
       }
+      // '' clears a stale chip: the thread is visible but has no usable sender.
+      if (seen) return '';
     }
-    // '' clears a stale chip once the thread is visible but has no usable sender;
     // null (nothing visible yet) keeps the current chip while the thread loads.
-    return seen ? '' : null;
+    return null;
   }
 
   // Conversation view

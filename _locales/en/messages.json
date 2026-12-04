@@ -87,5 +87,8 @@
   },
   "darkModeHelp": {
     "message": "Gmail's dark version comes from Gmail Auto Dark Mode, an open-source extension that inverts the page. Images keep their real colours."
+  },
+  "reloadTabHint": {
+    "message": "Reload this Gmail tab to copy permalinks"
   }
 }

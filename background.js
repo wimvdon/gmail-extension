@@ -45,10 +45,13 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   try {
     data = await chrome.tabs.sendMessage(tab.id, { type: 'GET_LAST_MESSAGE_DATA' });
   } catch {
-    // No content script in the tab (e.g. Gmail was open before the extension
-    // was installed or reloaded). Nothing can be copied until it reloads.
+    // No content script in the tab: Gmail was open before the extension was
+    // installed, updated or reloaded. Nothing can be copied until the tab
+    // reloads, and the page can't be told, so say it on the toolbar icon.
+    showReloadHint(tab.id);
     return;
   }
+  clearReloadHint(tab.id);
 
   try {
     if (!data?.token) {
@@ -62,6 +65,23 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     // sending the copy request. There is nothing useful to retry in that case.
   }
 });
+
+// A "!" on the toolbar icon of that tab, with the reason as its tooltip. It
+// goes away when the tab reloads (Chrome resets per-tab badges) or when a copy
+// works again.
+function showReloadHint(tabId) {
+  chrome.action.setBadgeBackgroundColor({ tabId, color: '#b3261e' });
+  chrome.action.setBadgeText({ tabId, text: '!' });
+  chrome.action.setTitle({
+    tabId,
+    title: chrome.i18n.getMessage('reloadTabHint') || 'Reload this Gmail tab to copy permalinks',
+  });
+}
+
+function clearReloadHint(tabId) {
+  chrome.action.setBadgeText({ tabId, text: '' });
+  chrome.action.setTitle({ tabId, title: chrome.i18n.getMessage('extensionName') || 'Gmail Extension' });
+}
 
 function buildPermalink(email, accountIndex, token) {
   // authuser accepts the account email directly, which routes to the right

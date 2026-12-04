@@ -87,5 +87,8 @@
   },
   "darkModeHelp": {
     "message": "La versión oscura de Gmail procede de Gmail Auto Dark Mode, una extensión de código abierto que invierte la página. Las imágenes conservan sus colores reales."
+  },
+  "reloadTabHint": {
+    "message": "Recarga esta pestaña de Gmail para copiar enlaces permanentes"
   }
 }

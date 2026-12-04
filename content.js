@@ -33,6 +33,21 @@ function getAccountIndex() {
   return match ? match[1] : null;
 }
 
+// Thread ids as Gmail writes them in the address: 16 hex characters (the old
+// form, also a message's own id) or a long run of letters in both cases
+// ("FMfcgzQXJWDsKmvPzrWqLPgQkSqTzNhd"). A search or a label name
+// ("#search/quarterly-report-2026", "#label/Customers-Belgium") is neither.
+const HEX_ID_RE = /^[0-9a-f]{16}$/;
+function isThreadToken(token) {
+  if (HEX_ID_RE.test(token)) return true;
+  return /^[A-Za-z]{24,}$/.test(token) && /[a-z]/.test(token) && /[A-Z]/.test(token);
+}
+
+// Views whose address has one more part before the thread: "#label/<name>/<thread>",
+// "#search/<words>/<thread>". With only two parts the last one is the name or the
+// search words, never a thread.
+const VIEWS_WITH_NAME = new Set(['label', 'search', 'category', 'advanced-search', 'section_query']);
+
 // Extract the thread token from the URL hash and return it with
 // a folder-independent prefix so the link works from any label.
 // Gmail hash format: #<folder>[/<sub>]/<token>[?compose=...]
@@ -40,13 +55,18 @@ function getTokenFromUrl() {
   // Drop Gmail's in-hash query (e.g. "?compose=new" while a draft is open).
   const hash = location.hash.replace(/^#/, '').split('?')[0];
   const parts = hash.split('/').filter(Boolean);
-  // A bare folder ("#inbox", "#label/Work") has no open thread.
-  if (parts.length < 2) return null;
+  // A bare folder ("#inbox") has no open thread, and neither has "#label/Work".
+  if (parts.length < (VIEWS_WITH_NAME.has(parts[0]) ? 3 : 2)) return null;
+  if (parts[0] === 'settings') return null;
   const token = parts[parts.length - 1];
-  // Thread tokens are long opaque ids ("FMfcgzQ...", or 16-char hex). This
-  // rejects folder/label names such as "#settings/general".
-  if (!/^[A-Za-z0-9_-]{16,}$/.test(token)) return null;
-  return `all/${token}`;
+  return isThreadToken(token) ? `all/${token}` : null;
+}
+
+// When the address names no thread (a thread shown beside the list in some
+// views), the right-clicked message's own id opens its thread just as well.
+function getTokenFromMessage(messageEl) {
+  const id = messageEl.getAttribute('data-legacy-message-id');
+  return id && HEX_ID_RE.test(id) ? `all/${id}` : null;
 }
 
 function findMessageElement(target) {
@@ -123,7 +143,7 @@ document.addEventListener('contextmenu', (event) => {
     lastRightClickedMessage = null;
     return;
   }
-  const token = getTokenFromUrl();
+  const token = getTokenFromUrl() || getTokenFromMessage(messageEl);
   lastRightClickedMessage = token
     ? { token, email: getAccountEmail(), accountIndex: getAccountIndex() }
     : null;

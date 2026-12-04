@@ -61,9 +61,9 @@ Gmail has no API to switch its own theme, and clicking through Gmail's theme dia
 
 The cost is host access: the side panel (Keep, Calendar, Tasks, Contacts) and the apps menu are iframes on other Google domains, so the content script has to match those domains with `all_frames`. On those sites it exits at once unless the frame sits inside Gmail.
 
-## Vendored, with three marked patches
+## Vendored, with four marked patches
 
-`vendor/gmail-auto-dark-mode/content.js` is upstream's `extension/content.js` with three patches, each marked `gx patch` and listed in `THIRD_PARTY_NOTICES.md`: the on/off setting gates the theme, turning it off also cleans up subframe styles (upstream leaves those behind), and `darkmode.js` gets a hook to re-apply. To update, copy the new upstream file over it and re-apply the patches.
+`vendor/gmail-auto-dark-mode/content.js` is upstream's `extension/content.js` with four patches, each marked `gx patch` and listed in `THIRD_PARTY_NOTICES.md`: the on/off setting gates the theme, turning it off also cleans up subframe styles (upstream leaves those behind), `darkmode.js` gets a hook to re-apply, and the 500 ms interval only runs while the dark theme is active (2026-12-04; upstream runs it in every Gmail tab and frame, also in light mode). To update, copy the new upstream file over it and re-apply the patches.
 
 ## Darker field edges than Chrome's settings (2026-11-13)
 
@@ -72,3 +72,12 @@ The popup copies Chrome's settings look, but Chrome's field outline (`#c7c7c7` l
 ## Cards on a tinted page (2026-12-04)
 
 The popup keeps Chrome's Material look and takes over a few ideas the owner's other apps share: the page is tinted and each group of settings sits in a white rounded card, every row and field starts with a line icon, the title is bold, and an error is a tinted bar instead of red text. The icons are inline SVG in `popup.html`, so nothing extra is loaded. In dark mode the page is `#131314` and the cards `#1f1f1f`, so cards are the lighter tone in both modes.
+
+## Fixes from the security and bug check (2026-12-04)
+
+- **No site permission.** `host_permissions` for Gmail is gone: content scripts get their sites from their own `matches`, and messaging a tab, the context menu and the clipboard need none. The dark-mode scripts still have to be listed for the Google sites Gmail shows in frames (Chrome has no way to say "only inside Gmail"), but `darkmode.js` now stops at its first line on those sites when they are not inside Gmail, as the vendored script already did; before, it read the setting and kept a listener there.
+- **Copy permalink only from a real thread.** The last part of the address counts as a thread only when it looks like one (16 hex characters, or 24 or more letters in both cases) and, for labels and searches, when the address has a part after the name. A long label name or search no longer becomes a broken link. When the address names no thread, the right-clicked message's own id is used: `#all/<message id>` opens its thread (checked in Gmail).
+- **A Gmail tab from before a reload says so.** Such a tab has no content script, so nothing could be shown in the page. The toolbar icon of that tab now gets a "!" with "Reload this Gmail tab to copy permalinks" as its tooltip. Rejected: injecting the scripts into open tabs on install, which needs the `scripting` permission and site access.
+- **No stranger's domain on a thread.** When every sender in a thread is excluded, the lookup used to climb on and take the first address elsewhere on screen (the list beside the thread in split view, a compose window). It now stops at the thread and skips addresses in list rows, dialogs and forms.
+
+Checked read-only in the owner's Gmail (default view): the thread address passes the new rule, the sender lookup stops at a container without list rows and drops nothing, and a message id opens its thread. Split view and an open compose window could not be tried without changing settings or starting a draft.
