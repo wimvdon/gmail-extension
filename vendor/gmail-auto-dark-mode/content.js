@@ -4,6 +4,7 @@
 //   1. isDarkActive() also requires the extension's dark mode setting (darkmode.js).
 //   2. Turning dark mode off also removes the styles injected into same-origin subframes.
 //   3. window.gxAutoDarkRefresh() lets darkmode.js re-apply after the setting changes.
+//   4. The 500 ms interval only runs while the dark theme is active (upstream runs it always).
 
 /**
  * Detects the system preference and applies the dark style.
@@ -421,6 +422,7 @@
       counterInvertDynamicBackgrounds();
     }
     broadcastDarkToChildren(isDarkActive());
+    syncTicker(); // gx patch 4
   });
 
   // Initial execution (may run before <head> exists at document_start)
@@ -428,7 +430,14 @@
 
   // Set a safe periodic interval to ensure style permanence, inject styles into subframes,
   // capture dynamically loaded background icons, and keep child frames in sync.
-  setInterval(() => {
+  // gx patch 4: upstream starts this interval once and lets it run forever, so every Gmail
+  // tab and every Google frame inside it woke up twice a second even with dark mode off or
+  // the device in light mode. Here it runs only while the dark theme is active. Everything
+  // that can change that (the system theme, the extension's setting, a message from the
+  // parent frame, DOMContentLoaded) calls syncTicker(), and each of those paths already
+  // tears the styles down and tells the child frames when dark turns off.
+  let ticker = null;
+  const tick = () => {
     applyTheme();
     if (isDarkActive()) {
       counterInvertDynamicBackgrounds();
@@ -437,7 +446,17 @@
       }
     }
     broadcastDarkToChildren(isDarkActive());
-  }, 500);
+    syncTicker();
+  };
+  const syncTicker = () => {
+    if (isDarkActive()) {
+      if (ticker === null) ticker = setInterval(tick, 500);
+    } else if (ticker !== null) {
+      clearInterval(ticker);
+      ticker = null;
+    }
+  };
+  syncTicker();
 
   // Re-apply once the DOM is ready so the style is properly placed in <head>
   // and survives Gmail's initial DOM setup. Then narrow the observer to <head>
@@ -452,6 +471,7 @@
       }
     }
     broadcastDarkToChildren(isDarkActive());
+    syncTicker(); // gx patch 4
   });
 
   // Listen for changes in the system preference (Light/Dark).
@@ -467,6 +487,7 @@
       observer.disconnect();
     }
     broadcastDarkToChildren(isDarkActive());
+    syncTicker(); // gx patch 4
   };
   darkModeQuery.addEventListener('change', onThemeChange);
   // gx patch 3

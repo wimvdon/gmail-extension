@@ -87,5 +87,8 @@
   },
   "darkModeHelp": {
     "message": "Die dunkle Version von Gmail stammt von Gmail Auto Dark Mode, einer Open-Source-Erweiterung, die die Seite invertiert. Bilder behalten ihre echten Farben."
+  },
+  "reloadTabHint": {
+    "message": "Lade diesen Gmail-Tab neu, um Permalinks zu kopieren"
   }
 }

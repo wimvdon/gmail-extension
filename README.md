@@ -77,7 +77,7 @@ More: [docs/structure.md](docs/structure.md).
 
 ## Privacy
 
-No server, no analytics. The permalink is built locally from the page URL and the signed-in address. The only outbound request is the favicon lookup, which sends the bare domain (never the address) to Google. Settings live in Chrome sync storage. Chrome lists access to a few other Google sites (Calendar, Keep, Tasks, Contacts, Chat, Docs, Drive): Gmail's side panel loads those apps in frames, and dark mode has to reach them to keep their images in the right colours. Outside Gmail the script stops immediately.
+No server, no analytics. The permalink is built locally from the page URL and the signed-in address. The only outbound request is the icon lookup: for each sender shown, its domain (`acme.com`, never the address) goes to Google's favicon service, which answers with the little icon. Turn off sender labels in the popup to stop that. Settings live in Chrome sync storage. Chrome lists access to a few other Google sites (Calendar, Keep, Tasks, Contacts, Chat, Docs, Drive): Gmail's side panel loads those apps in frames, and dark mode has to reach them to keep their images in the right colours. Outside Gmail the scripts stop at their first line. The extension asks for no site permission of its own.
 
 ## Contributing
 

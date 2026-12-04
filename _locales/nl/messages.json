@@ -87,5 +87,8 @@
   },
   "darkModeHelp": {
     "message": "De donkere versie van Gmail komt van Gmail Auto Dark Mode, een opensource-extensie die de pagina omkeert. Afbeeldingen behouden hun echte kleuren."
+  },
+  "reloadTabHint": {
+    "message": "Laad dit Gmail-tabblad opnieuw om permalinks te kopiëren"
   }
 }

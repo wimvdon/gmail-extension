@@ -8,6 +8,27 @@
 (function () {
   'use strict';
 
+  // The manifest has to list the Google sites Gmail shows in frames (Chat, Calendar,
+  // Keep, …), and Chrome then also loads this file when one of them is open in a tab
+  // of its own. Do nothing there: no setting is read and no listener is added. The
+  // vendored script makes the same check for itself.
+  function insideGmail() {
+    if (window === window.top) return location.hostname.includes('mail.google.');
+    try {
+      if (window.top.location.hostname.includes('mail.google.')) return true;
+    } catch {
+      // A frame from another site can't read the top address; ask the browser instead.
+    }
+    const ancestors = location.ancestorOrigins;
+    if (ancestors) {
+      for (let i = 0; i < ancestors.length; i++) {
+        if (ancestors[i].includes('mail.google.')) return true;
+      }
+    }
+    return Boolean(document.referrer && document.referrer.includes('mail.google.'));
+  }
+  if (!insideGmail()) return;
+
   function apply(value) {
     window.gxDarkModeEnabled = gxNormaliseDarkMode(value) === 'auto';
     if (typeof window.gxAutoDarkRefresh === 'function') window.gxAutoDarkRefresh();
