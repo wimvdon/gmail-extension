@@ -42,8 +42,10 @@ function linesToList(text) {
         .trim()
         .toLowerCase()
         .replace(/^[a-z]+:\/\//, '')
+        // Path and query go first: an "@" further on (…?u=a@b.com) is not the host.
+        .replace(/[/?#].*$/, '')
         .replace(/^.*@/, '')
-        .replace(/[/?#:].*$/, '')
+        .replace(/:.*$/, '')
         .replace(/\.$/, '')
     )
     .filter(Boolean);
