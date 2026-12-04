@@ -27,7 +27,14 @@ None.
 
 # Visual pass
 
-Not done yet.
+Popup and options in Playwright with a stand-in for `chrome.*`, light and dark, English, German and Dutch. No Medium finding.
+
+| id | what | severity | status |
+| --- | --- | --- | --- |
+| GV-1 | German and Dutch tab labels wrap to two lines. | Low | OPEN |
+| GV-2 | Dark: switch thumb and placeholder contrast just under the bar (computed). | Low | SUSPECTED |
+
+Not judged: inside real Gmail.
 
 # Verified sound
 
